@@ -106,6 +106,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
+          chmod +x ./gradlew
           BUILD_TYPE="${{ inputs.build_type }}"
           TASK="assembleRelease"
           OUTPUT_DIR="app/build/outputs/apk/release"
