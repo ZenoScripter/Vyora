@@ -11883,61 +11883,13 @@ private fun PersonalListeningShelf(
         }
         return
     }
-    val pages = remember(tracks) { homePersonalOrbitPages(tracks) }
-    if (pages.isEmpty()) return
-    val pagerState = rememberPagerState(pageCount = { pages.size })
-    LaunchedEffect(pages.size) {
-        if (pagerState.currentPage > pages.lastIndex) pagerState.scrollToPage(pages.lastIndex)
+    val orbitTracks = remember(tracks) {
+        VyoraPersonalOrbit.distinctWorks(VyoraPersonalOrbit.distinctRecordings(tracks))
+            .take(HOME_PERSONAL_ORBIT_MAX_TRACKS)
     }
-    val pageKey: (Int) -> String = { pageIndex ->
-        pages.getOrNull(pageIndex)?.firstOrNull()?.firstOrNull()
-            ?.let(VyoraPersonalOrbit::identityKey)
-            ?.takeIf(String::isNotBlank)
-            ?.let { "orbit-page-$it" }
-            ?: "orbit-page-index-$pageIndex"
-    }
+    if (orbitTracks.isEmpty()) return
+    val orbitRowState = rememberLazyListState()
     val orbitMotion = defaultRailMotionEnabled()
-    val orbitPage: @Composable (Int, Boolean, Modifier) -> Unit = { pageIndex, paged, pageModifier ->
-        Column(
-            modifier = pageModifier.padding(
-                start = VyoraHomeDesign.HorizontalInset,
-                end = VyoraHomeDesign.OrbitPageEndInset
-            ),
-            verticalArrangement = Arrangement.spacedBy(VyoraHomeDesign.OrbitTileGap)
-        ) {
-            val pageRows = pages.getOrNull(pageIndex).orEmpty()
-            pageRows.forEachIndexed { rowIndex, rowTracks ->
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.spacedBy(VyoraHomeDesign.OrbitTileGap)
-                ) {
-                    rowTracks.forEachIndexed { columnIndex, track ->
-                        key(VyoraPersonalOrbit.identityKey(track)) {
-                            PersonalOrbitTile(
-                                shape = vyoraGroupedGridShape(
-                                    row = rowIndex,
-                                    column = columnIndex,
-                                    rows = pageRows.size,
-                                    columns = HOME_PERSONAL_ORBIT_GRID_COLUMNS
-                                ),
-                                track = track,
-                                isCurrent = track.id == currentId,
-                                isPlaying = isPlaying && track.id == currentId,
-                                isResolving = isResolving && track.id == currentId,
-                                onPlay = { onPlay(track) },
-                                onActions = { onTrackActions(track) },
-                                nucleus = VyoraIsDefaultSkin && pageRows.size == DEFAULT_ORBIT_NUCLEUS_ROWS && rowIndex == 1 && columnIndex == 1,
-                                modifier = Modifier.weight(1f).defaultOrbitTileMotion(orbitMotion && paged, pagerState, pageIndex, rowIndex * HOME_PERSONAL_ORBIT_GRID_COLUMNS + columnIndex)
-                            )
-                        }
-                    }
-                    repeat(HOME_PERSONAL_ORBIT_GRID_COLUMNS - rowTracks.size) {
-                        Spacer(modifier = Modifier.weight(1f))
-                    }
-                }
-            }
-        }
-    }
 
     Column(verticalArrangement = Arrangement.spacedBy(homeHeaderContentGap())) {
         HomeSectionInset {
@@ -11949,35 +11901,40 @@ private fun PersonalListeningShelf(
                 onPlayAll = onPlayAll
             )
         }
-        BoxWithConstraints(modifier = Modifier.fillMaxWidth()) {
-            val wall = maxWidth >= VyoraHomeDesign.OrbitWallMinWidth
-            if (wall) {
-                Row(
+        // One scrollable row of square tiles instead of the paged 3x3 grid.
+        LazyRow(
+            state = orbitRowState,
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.spacedBy(VyoraHomeDesign.OrbitTileGap),
+            contentPadding = PaddingValues(
+                start = VyoraHomeDesign.HorizontalInset,
+                end = VyoraHomeDesign.OrbitPageEndInset
+            )
+        ) {
+            itemsIndexed(
+                items = orbitTracks,
+                key = { index, track -> "orbit-tile-$index-${VyoraPersonalOrbit.identityKey(track)}" },
+                contentType = { _, _ -> "orbit-tile" }
+            ) { index, track ->
+                val motionKey = "orbit-tile-$index-${VyoraPersonalOrbit.identityKey(track)}"
+                PersonalOrbitTile(
+                    shape = RoundedCornerShape(20.dp),
+                    track = track,
+                    isCurrent = track.id == currentId,
+                    isPlaying = isPlaying && track.id == currentId,
+                    isResolving = isResolving && track.id == currentId,
+                    onPlay = { onPlay(track) },
+                    onActions = { onTrackActions(track) },
                     modifier = Modifier
-                        .fillMaxWidth()
-                        .horizontalScroll(rememberScrollState())
-                ) {
-                    pages.indices.forEach { pageIndex ->
-                        key(pageKey(pageIndex)) {
-                            orbitPage(pageIndex, false, Modifier.width(VyoraHomeDesign.OrbitWallPageWidth))
-                        }
-                    }
-                }
-            } else {
-                Column(verticalArrangement = Arrangement.spacedBy(VyoraHomeDesign.OrbitDotsTopGap)) {
-                    HorizontalPager(
-                        state = pagerState,
-                        modifier = Modifier.fillMaxWidth(),
-                        key = pageKey
-                    ) { pageIndex ->
-                        orbitPage(pageIndex, true, Modifier.fillMaxWidth().defaultPagerPageMotion(defaultRailMotionEnabled(), pagerState, pageIndex))
-                    }
-                    HomePersonalOrbitDots(pageCount = pages.size, currentPage = pagerState.currentPage)
-                }
+                        .width(PERSONAL_ORBIT_ROW_TILE_SIZE)
+                        .defaultRailItemMotion(orbitMotion, orbitRowState, motionKey)
+                )
             }
         }
     }
 }
+
+private val PERSONAL_ORBIT_ROW_TILE_SIZE = 148.dp
 
 @Composable
 private fun PersonalListeningShelfPlaceholder(
@@ -12004,28 +11961,16 @@ private fun PersonalListeningShelfPlaceholder(
                 .clearAndSetSemantics { },
             verticalArrangement = Arrangement.spacedBy(VyoraHomeDesign.OrbitTileGap)
         ) {
-            repeat(HOME_PERSONAL_ORBIT_GRID_COLUMNS) { rowIndex ->
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.spacedBy(VyoraHomeDesign.OrbitTileGap)
-                ) {
-                    repeat(HOME_PERSONAL_ORBIT_GRID_COLUMNS) { columnIndex ->
-                        Box(
-                            modifier = Modifier
-                                .weight(1f)
-                                .aspectRatio(1f)
-                                .clip(
-                                    vyoraGroupedGridShape(
-                                        row = rowIndex,
-                                        column = columnIndex,
-                                        rows = HOME_PERSONAL_ORBIT_GRID_COLUMNS,
-                                        columns = HOME_PERSONAL_ORBIT_GRID_COLUMNS
-                                    )
-                                )
-                                .background(VyoraPanel)
-                                .vyoraShimmerSweep(progress)
-                        )
-                    }
+            Row(horizontalArrangement = Arrangement.spacedBy(VyoraHomeDesign.OrbitTileGap)) {
+                repeat(3) {
+                    Box(
+                        modifier = Modifier
+                            .width(PERSONAL_ORBIT_ROW_TILE_SIZE)
+                            .aspectRatio(1f)
+                            .clip(RoundedCornerShape(20.dp))
+                            .background(VyoraPanel)
+                            .vyoraShimmerSweep(progress)
+                    )
                 }
             }
         }

@@ -20,6 +20,8 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
@@ -70,10 +72,31 @@ internal class LyricsController(
     private var lyricsPrefetchJob: Job? = null
     private var lyricsTrackId: String = ""
     private var lyricsRequestGeneration = 0L
+    private var requestedIdentity: String = ""
     private var lyricsVersionsGeneration = 0L
     private val _customLyricsDraft = MutableStateFlow<CustomLyricsDraft?>(null)
     private var customLyricsSession = 0L
     val customDraft: StateFlow<CustomLyricsDraft?> = _customLyricsDraft.asStateFlow()
+
+    init {
+        // Safety net: the current track can change through paths that never call fetch() (auto-advance, media
+        // notification controls, queue restore). If the lyrics on screen belong to another track, drop them right
+        // away and load the right ones instead of showing the previous song's lyrics.
+        scope.launch {
+            uiState
+                .map { state -> state.currentTrack?.let(::playbackIdentity) }
+                .distinctUntilChanged()
+                .collect { identity ->
+                    if (identity == null) {
+                        requestedIdentity = ""
+                        return@collect
+                    }
+                    val track = uiState.value.currentTrack ?: return@collect
+                    if (lyricsTrackId == identity || requestedIdentity == identity) return@collect
+                    fetch(track)
+                }
+        }
+    }
 
     fun cancelPrefetch() {
         lyricsPrefetchJob?.cancel()
@@ -81,6 +104,7 @@ internal class LyricsController(
     }
 
     fun cancelRequests() {
+        requestedIdentity = ""
         lyricsJob?.cancel()
         lyricsPrefetchJob?.cancel()
     }
@@ -319,6 +343,7 @@ internal class LyricsController(
         val requestGeneration = ++lyricsRequestGeneration
         val ticket = playbackGeneration.current()
         val trackIdentity = playbackIdentity(track)
+        requestedIdentity = trackIdentity
         val preserveVisibleLyrics = lyricsTrackId == trackIdentity && uiState.value.lyrics.isNotEmpty()
         uiState.update {
             it.copy(

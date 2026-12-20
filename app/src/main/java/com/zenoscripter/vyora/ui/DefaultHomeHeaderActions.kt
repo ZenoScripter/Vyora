@@ -1,5 +1,6 @@
 package com.zenoscripter.vyora.ui
 
+import androidx.compose.ui.draw.drawBehind
 import androidx.activity.compose.BackHandler
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.EnterTransition
@@ -203,11 +204,7 @@ private fun DefaultHomeLogoPill(
 @Composable
 private fun DefaultHomeLogo(open: Boolean, loading: Boolean, actionLabel: String, onClick: () -> Unit) {
     val animated = LocalAnimationsEnabled.current
-    val turn by animateFloatAsState(
-        targetValue = if (open) 360f else 0f,
-        animationSpec = if (animated) spring(dampingRatio = 0.62f, stiffness = Spring.StiffnessVeryLow) else snap(),
-        label = "defaultLogoTurn"
-    )
+    val decorative = LocalVyoraVisualCapabilities.current.decorativeMotion
     val morph by animateFloatAsState(
         targetValue = if (open) 1f else 0f,
         animationSpec = if (animated) spring(dampingRatio = 0.6f, stiffness = Spring.StiffnessMediumLow) else snap(),
@@ -215,15 +212,51 @@ private fun DefaultHomeLogo(open: Boolean, loading: Boolean, actionLabel: String
     )
     val interaction = remember { MutableInteractionSource() }
     val press = rememberLogoPressScale(interaction, animated)
-    val rotation = turn + rememberLogoLoadingSpin(loading && animated && LocalVyoraVisualCapabilities.current.decorativeMotion)
-    val shape = remember(morph, rotation) { VyoraMorphShape(DefaultLogoMorph, morph, rotation) }
+
+    // Opening/closing the menu: the badge "pops" (squash then springs past 1.0 and settles). No rotation.
+    val pop = remember { androidx.compose.animation.core.Animatable(1f) }
+    var firstPass by remember { mutableStateOf(true) }
+    androidx.compose.runtime.LaunchedEffect(open) {
+        if (firstPass) {
+            firstPass = false
+            return@LaunchedEffect
+        }
+        if (animated) {
+            pop.snapTo(0.84f)
+            pop.animateTo(1f, spring(dampingRatio = 0.34f, stiffness = Spring.StiffnessMedium))
+        } else {
+            pop.snapTo(1f)
+        }
+    }
+
+    // Loading: the badge breathes and soft sonar rings expand from it and fade out.
+    val pulsing = loading && animated && decorative
+    val pulse = rememberLogoPulsePhase(pulsing)
+    val ringColor = MaterialTheme.colorScheme.primary
+    val shape = remember(morph) { VyoraMorphShape(DefaultLogoMorph, morph, 0f) }
     val appName = stringResource(R.string.app_name)
     Box(
         modifier = Modifier
             .size(VyoraHomeDesign.SettingsControlHeight)
+            .drawBehind {
+                if (!pulsing) return@drawBehind
+                val phase = pulse.value
+                val base = size.minDimension / 2f
+                for (offset in LogoRingOffsets) {
+                    val t = (phase + offset) % 1f
+                    val eased = 1f - (1f - t) * (1f - t)
+                    drawCircle(
+                        color = ringColor.copy(alpha = 0.4f * (1f - t)),
+                        radius = base * (1f + 0.45f * eased),
+                        style = Stroke(width = 1.8.dp.toPx() * (1f - 0.55f * t))
+                    )
+                }
+            }
             .graphicsLayer {
-                scaleX = press
-                scaleY = press
+                val breathe = if (pulsing) 1f + 0.035f * kotlin.math.sin(pulse.value * 2f * Math.PI.toFloat()) else 1f
+                val scale = press * pop.value * breathe
+                scaleX = scale
+                scaleY = scale
             }
             .clip(shape)
             .vinylDisc(MaterialTheme.colorScheme.surfaceContainerLowest, MaterialTheme.colorScheme.primary)
@@ -247,11 +280,12 @@ private fun DefaultHomeLogo(open: Boolean, loading: Boolean, actionLabel: String
                 .graphicsLayer {
                     scaleX = 1.18f
                     scaleY = 1.18f
-                    rotationZ = rotation
                 }
         )
     }
 }
+
+private val LogoRingOffsets = floatArrayOf(0f, 0.5f)
 
 @Composable
 private fun rememberLogoPressScale(interaction: MutableInteractionSource, animated: Boolean): Float {
@@ -265,15 +299,14 @@ private fun rememberLogoPressScale(interaction: MutableInteractionSource, animat
 }
 
 @Composable
-private fun rememberLogoLoadingSpin(active: Boolean): Float {
-    if (!active) return 0f
-    val angle by rememberInfiniteTransition(label = "defaultLogoSpin").animateFloat(
+private fun rememberLogoPulsePhase(active: Boolean): androidx.compose.runtime.State<Float> {
+    if (!active) return remember { mutableStateOf(0f) }
+    return rememberInfiniteTransition(label = "defaultLogoPulse").animateFloat(
         initialValue = 0f,
-        targetValue = 360f,
-        animationSpec = infiniteRepeatable(tween(DefaultLogoSpinMillis, easing = LinearEasing), RepeatMode.Restart),
-        label = "defaultLogoSpinAngle"
+        targetValue = 1f,
+        animationSpec = infiniteRepeatable(tween(DefaultLogoPulseMillis, easing = LinearEasing), RepeatMode.Restart),
+        label = "defaultLogoPulsePhase"
     )
-    return angle
 }
 
 internal fun Modifier.vinylDisc(base: Color, tint: Color): Modifier = drawWithCache {
@@ -364,7 +397,7 @@ private val DefaultLogoMorph: Morph by lazy {
     Morph(MaterialShapes.Circle.normalized(), MaterialShapes.Circle.normalized())
 }
 private val DefaultLogoGrooves = listOf(0.86f, 0.78f, 0.70f, 0.62f)
-private const val DefaultLogoSpinMillis = 2_400
+private const val DefaultLogoPulseMillis = 1_800
 private val HeaderToolbarButtonSize = 42.dp
 private val DefaultLogoPillGap = 2.dp
 private val DefaultLogoPillActionGap = 0.dp
