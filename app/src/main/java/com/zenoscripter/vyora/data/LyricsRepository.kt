@@ -647,6 +647,15 @@ class LyricsRepository(context: Context? = null) {
         LyricsProviderId.BINIMUM -> async {
             providerWithin(LYRICS_PLUS_TIMEOUT_MS) { binimumAttempt(query) }
         }
+        LyricsProviderId.BOIDU -> async {
+            providerWithin(LYRICS_PLUS_TIMEOUT_MS) { boiduAttempt(query) }
+        }
+        LyricsProviderId.UNISON -> async {
+            providerWithin(LYRICS_PLUS_TIMEOUT_MS) { unisonAttempt(query) }
+        }
+        LyricsProviderId.QQ_MUSIC -> async {
+            providerWithin(LYRICS_PLUS_TIMEOUT_MS) { qqMusicAttempt(query) }
+        }
         LyricsProviderId.LYRICS_OVH -> async {
             providerWithin(FAST_PROVIDER_TIMEOUT_MS) { lyricsOvh(query.queryTitle, query.queryArtist) }
         }
@@ -1124,6 +1133,63 @@ class LyricsRepository(context: Context? = null) {
         )
     }
 
+    private suspend fun boiduAttempt(query: QuerySpec): ProviderAttempt {
+        if (query.durationSec <= 0L) return ProviderAttempt(attempted = true)
+        val url = "$BOIDU_API?s=${enc(query.queryTitle)}&a=${enc(query.queryArtist)}&d=${query.durationSec}"
+        return when (val response = httpGet(url, "application/json")) {
+            is HttpGetResult.Success -> {
+                val raw = runCatching { parseBoiduLyricsText(response.body) }.getOrNull()
+                val result = raw?.let { extraLyricsResult(it, "Boidu", 84) }
+                    ?: return ProviderAttempt(attempted = true)
+                downloadedAttempt(listOf(DownloadedLyrics(LyricsCandidate(result, query.queryTitle, query.queryArtist, query.durationSec, ""), false)))
+            }
+            HttpGetResult.NotFound -> ProviderAttempt(attempted = true)
+            HttpGetResult.Failure -> ProviderAttempt(attempted = true, hadTransientFailure = true)
+        }
+    }
+
+    private suspend fun unisonAttempt(query: QuerySpec): ProviderAttempt {
+        val url = "$UNISON_API?song=${enc(query.queryTitle)}&artist=${enc(query.queryArtist)}" +
+            if (query.durationSec > 0L) "&duration=${query.durationSec}" else ""
+        return when (val response = httpGet(url, "application/json")) {
+            is HttpGetResult.Success -> {
+                val raw = runCatching { parseUnisonLyricsText(response.body) }.getOrNull()
+                val result = raw?.let { extraLyricsResult(it, "Unison", 83) }
+                    ?: return ProviderAttempt(attempted = true)
+                downloadedAttempt(listOf(DownloadedLyrics(LyricsCandidate(result, query.queryTitle, query.queryArtist, query.durationSec, ""), false)))
+            }
+            HttpGetResult.NotFound -> ProviderAttempt(attempted = true)
+            HttpGetResult.Failure -> ProviderAttempt(attempted = true, hadTransientFailure = true)
+        }
+    }
+
+    private suspend fun qqMusicAttempt(query: QuerySpec): ProviderAttempt = coroutineScope {
+        val searchUrl = "$QQ_SEARCH_API?format=json&key=${enc("${query.queryTitle} ${query.queryArtist}")}"
+        val mids = when (val response = httpGet(searchUrl, "application/json", QQ_REFERER)) {
+            is HttpGetResult.Success -> runCatching { parseQqSearchMids(response.body) }.getOrElse {
+                return@coroutineScope ProviderAttempt(attempted = true, hadTransientFailure = true)
+            }
+            HttpGetResult.NotFound -> return@coroutineScope ProviderAttempt(attempted = true)
+            HttpGetResult.Failure -> return@coroutineScope ProviderAttempt(attempted = true, hadTransientFailure = true)
+        }
+        if (mids.isEmpty()) return@coroutineScope ProviderAttempt(attempted = true)
+        val detailUrl = "$QQ_DETAIL_API?format=json&songmid=${mids.take(5).joinToString(",")}"
+        val songs = when (val response = httpGet(detailUrl, "application/json", QQ_REFERER)) {
+            is HttpGetResult.Success -> runCatching { parseQqDetailSongs(response.body) }.getOrDefault(emptyList())
+            else -> return@coroutineScope ProviderAttempt(attempted = true, hadTransientFailure = true)
+        }
+        val song = songs.firstOrNull { extraDurationOk(it.durationSec, query.durationSec) }
+            ?: return@coroutineScope ProviderAttempt(attempted = true)
+        val lyricUrl = "$QQ_LYRIC_API?songmid=${song.mid}&format=json&nobase64=1"
+        val raw = when (val response = httpGet(lyricUrl, "application/json", QQ_REFERER)) {
+            is HttpGetResult.Success -> runCatching { parseQqLyricText(response.body) }.getOrNull()
+            HttpGetResult.NotFound -> null
+            HttpGetResult.Failure -> return@coroutineScope ProviderAttempt(attempted = true, hadTransientFailure = true)
+        }
+        val result = raw?.let { extraLyricsResult(it, "QQ Music", 82) } ?: return@coroutineScope ProviderAttempt(attempted = true)
+        downloadedAttempt(listOf(DownloadedLyrics(LyricsCandidate(result, query.queryTitle, query.queryArtist, song.durationSec, ""), false)))
+    }
+
     private suspend fun netEaseAttempt(query: QuerySpec): ProviderAttempt = coroutineScope {
         val searchUrl = "$NETEASE_API/search/get?type=1&limit=$NETEASE_SEARCH_LIMIT&s=${enc("${query.queryTitle} ${query.queryArtist}")}"
         val songs = when (val response = httpGet(searchUrl, "application/json")) {
@@ -1223,13 +1289,13 @@ class LyricsRepository(context: Context? = null) {
         return LyricsResult(false, lines, provider, 68, false)
     }
 
-    private suspend fun httpGet(url: String, accept: String): HttpGetResult {
-        val request = Request.Builder()
+    private suspend fun httpGet(url: String, accept: String, referer: String? = null): HttpGetResult {
+        val builder = Request.Builder()
             .url(url)
             .header("Accept", accept)
             .header("User-Agent", "VYORA Lyrics Engine/3.4 Android")
-            .get()
-            .build()
+        if (referer != null) builder.header("Referer", referer)
+        val request = builder.get().build()
         return suspendCancellableCoroutine { continuation ->
             val call = httpClient.newCall(request)
             continuation.invokeOnCancellation { call.cancel() }
