@@ -130,7 +130,7 @@ private fun SpotifyPickedCard(hero: StudioHero, playLabel: String, inset: Dp) {
     ) {
         Box(Modifier.fillMaxHeight().aspectRatio(1f).background(SpotifyDesign.placeholder)) {
             if (hero.artistArtworkUrl.isNotBlank()) {
-                AsyncImage(hero.artistArtworkUrl, contentDescription = null, contentScale = ContentScale.Crop, modifier = Modifier.fillMaxSize())
+                AsyncImage(rememberHeroModel(hero.artistArtworkUrl), contentDescription = null, contentScale = ContentScale.Crop, modifier = Modifier.fillMaxSize())
             } else {
                 CoverImage(hero.track, Modifier.fillMaxSize(), highRes = true)
             }

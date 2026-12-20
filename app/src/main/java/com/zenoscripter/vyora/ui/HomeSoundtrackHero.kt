@@ -151,3 +151,16 @@ internal fun homeSoundtrackMatchesArtist(track: Track, artistName: String, brows
     val primary = homeSoundtrackPrimaryArtist(track.artist)
     return primary.equals(artistName.trim(), ignoreCase = true)
 }
+
+
+@Composable
+internal fun rememberHeroModel(url: String): Any {
+    val context = LocalContext.current
+    return remember(url) { resolveHeroModel(context, url) }
+}
+
+internal fun resolveHeroModel(context: android.content.Context, url: String): Any {
+    if (!url.startsWith("android.resource://")) return url
+    val id = context.resources.getIdentifier(url.substringAfterLast('/'), "drawable", context.packageName)
+    return if (id != 0) id else url
+}

@@ -208,7 +208,7 @@ private fun AppleMusicArtwork(url: String, placeholder: ImageVector, modifier: M
     ) {
         if (url.isNotBlank()) {
             AsyncImage(
-                model = ImageRequest.Builder(LocalContext.current).data(url).crossfade(true).build(),
+                model = ImageRequest.Builder(LocalContext.current).data(resolveHeroModel(LocalContext.current, url)).crossfade(true).build(),
                 contentDescription = null,
                 contentScale = ContentScale.Crop,
                 modifier = Modifier.matchParentSize()

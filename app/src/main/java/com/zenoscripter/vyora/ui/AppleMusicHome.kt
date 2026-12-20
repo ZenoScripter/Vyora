@@ -1,5 +1,6 @@
 package com.zenoscripter.vyora.ui
 
+import com.zenoscripter.vyora.ui.components.VyoraRefreshIndicator
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
@@ -262,7 +263,7 @@ private fun androidx.compose.foundation.layout.BoxScope.AppleMusicHomeTopChrome(
         Modifier.fillMaxWidth().height(statusBarTop + 12.dp)
             .background(androidx.compose.ui.graphics.Brush.verticalGradient(listOf(AppleMusicDesign.background, AppleMusicDesign.background.copy(alpha = 0.92f), Color.Transparent)))
     )
-    PullToRefreshDefaults.LoadingIndicator(
+    VyoraRefreshIndicator(
         state = pullState,
         isRefreshing = refreshing,
         modifier = Modifier.align(Alignment.TopCenter).padding(top = statusBarTop + 16.dp)

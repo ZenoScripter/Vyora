@@ -1,6 +1,7 @@
 @file:androidx.annotation.OptIn(androidx.media3.common.util.UnstableApi::class)
 package com.zenoscripter.vyora.ui
 
+import com.zenoscripter.vyora.ui.components.VyoraRefreshIndicator
 import com.zenoscripter.vyora.ui.automix.AutoMixStudioHost
 import com.zenoscripter.vyora.ui.components.VyoraFocusIndication
 import com.zenoscripter.vyora.ui.components.vyoraUtilityColors
@@ -9734,7 +9735,7 @@ private fun HomeScreen(
             }
             }
         }
-        PullToRefreshDefaults.LoadingIndicator(
+        VyoraRefreshIndicator(
             state = homePullState,
             isRefreshing = homeRefreshing,
             modifier = Modifier
@@ -10589,7 +10590,7 @@ private fun StudioHomeContent(
                         modifier = Modifier.align(Alignment.TopCenter)
                     )
                 }
-                PullToRefreshDefaults.LoadingIndicator(
+                VyoraRefreshIndicator(
                     state = homePullState,
                     isRefreshing = homeRefreshing,
                     modifier = Modifier
@@ -12709,11 +12710,12 @@ internal fun StableRemoteArtwork(
 ) {
     val context = LocalContext.current
     val resizedUrl = remember(url, highRes) {
-        if (highRes) VyoraArtworkCache.large(url) else VyoraArtworkCache.small(url)
+        if (url.startsWith("android.resource://")) url
+        else if (highRes) VyoraArtworkCache.large(url) else VyoraArtworkCache.small(url)
     }
     val request = remember(context, resizedUrl) {
         ImageRequest.Builder(context)
-            .data(resizedUrl)
+            .data(resolveHeroModel(context, resizedUrl))
             .memoryCachePolicy(CachePolicy.ENABLED)
             .diskCachePolicy(CachePolicy.ENABLED)
             .networkCachePolicy(CachePolicy.ENABLED)
@@ -13459,57 +13461,7 @@ private fun StudioPersonalListeningShelf(
                 onPlayAll = onPlayAll
             )
         }
-        BoxWithConstraints(modifier = Modifier.fillMaxWidth()) {
-            val wall = maxWidth >= VyoraHomeDesign.OrbitWallMinWidth
-            if (wall) {
-                Row(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .horizontalScroll(rememberScrollState())
-                ) {
-                    pages.indices.forEach { pageIndex ->
-                        key(pageKey(pageIndex)) {
-                            orbitPage(pageIndex, Modifier.width(VyoraHomeDesign.OrbitWallPageWidth))
-                        }
-                    }
-                }
-            } else {
-                Column(verticalArrangement = Arrangement.spacedBy(VyoraHomeDesign.OrbitDotsTopGap)) {
-                    HorizontalPager(
-                        state = pagerState,
-                        modifier = Modifier.fillMaxWidth(),
-                        key = pageKey
-                    ) { pageIndex ->
-                        orbitPage(pageIndex, Modifier.fillMaxWidth().defaultPagerPageMotion(defaultRailMotionEnabled(), pagerState, pageIndex))
-                    }
-                    if (pages.size > 1) {
-                        Row(
-                            modifier = Modifier.fillMaxWidth(),
-                            horizontalArrangement = Arrangement.spacedBy(
-                                VyoraHomeDesign.OrbitDotGap,
-                                Alignment.CenterHorizontally
-                            ),
-                            verticalAlignment = Alignment.CenterVertically
-                        ) {
-                            pages.indices.forEach { index ->
-                                Box(
-                                    modifier = Modifier
-                                        .size(VyoraHomeDesign.OrbitDotSize)
-                                        .background(
-                                            if (pagerState.currentPage == index) {
-                                                VyoraText
-                                            } else {
-                                                VyoraText.copy(alpha = 0.30f)
-                                            },
-                                            CircleShape
-                                        )
-                                )
-                            }
-                        }
-                    }
-                }
-            }
-        }
+        VyoraOrbitRail(pages.flatten().flatten(), currentId, isPlaying, onPlay, onTrackActions)
     }
 }
 

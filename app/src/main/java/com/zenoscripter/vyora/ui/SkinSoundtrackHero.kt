@@ -35,7 +35,7 @@ private fun StudioHero.secondLine(): String =
 @Composable
 private fun SoundtrackArt(hero: StudioHero, modifier: Modifier) {
     if (hero.artistArtworkUrl.isNotBlank()) {
-        AsyncImage(hero.artistArtworkUrl, contentDescription = null, contentScale = ContentScale.Crop, modifier = modifier)
+        AsyncImage(rememberHeroModel(hero.artistArtworkUrl), contentDescription = null, contentScale = ContentScale.Crop, modifier = modifier)
     } else {
         CoverImage(hero.track, modifier, highRes = true)
     }

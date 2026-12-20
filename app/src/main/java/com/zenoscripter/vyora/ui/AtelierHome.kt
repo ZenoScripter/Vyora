@@ -1,5 +1,6 @@
 package com.zenoscripter.vyora.ui
 
+import com.zenoscripter.vyora.ui.components.VyoraRefreshIndicator
 import com.zenoscripter.vyora.ui.components.VyoraFocusIndication
 import com.zenoscripter.vyora.ui.components.VyoraMediaTitle
 import com.zenoscripter.vyora.ui.components.VyoraLoadingIndicator
@@ -1507,7 +1508,7 @@ private fun AtelierHomeContent(
             }
             atelierHomeForgotten(forgotten, currentId, trackOptions, strings, actions)
         }
-        PullToRefreshDefaults.LoadingIndicator(
+        VyoraRefreshIndicator(
             state = homePullState,
             isRefreshing = homeRefreshing,
             modifier = Modifier.align(Alignment.TopCenter).padding(top = statusTop + 16.dp)

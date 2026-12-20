@@ -141,7 +141,7 @@ internal fun AtelierPrintImage(url: String, filter: ColorFilter, glyph: String, 
     Box(modifier.background(AtelierPaperShade).clearAndSetSemantics { }, contentAlignment = Alignment.Center) {
         Text(glyph, fontFamily = AtelierSerif, fontWeight = FontWeight.Bold, fontSize = 44.sp, color = AtelierInk.copy(alpha = 0.4f))
         if (url.isNotBlank()) {
-            AsyncImage(url, null, contentScale = ContentScale.Crop, colorFilter = filter, modifier = Modifier.fillMaxSize())
+            AsyncImage(rememberHeroModel(url), null, contentScale = ContentScale.Crop, colorFilter = filter, modifier = Modifier.fillMaxSize())
         }
     }
 }

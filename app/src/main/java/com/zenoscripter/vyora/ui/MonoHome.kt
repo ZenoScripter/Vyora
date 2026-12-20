@@ -1,5 +1,6 @@
 package com.zenoscripter.vyora.ui
 
+import com.zenoscripter.vyora.ui.components.VyoraRefreshIndicator
 import com.zenoscripter.vyora.ui.components.VyoraMediaTitle
 import com.zenoscripter.vyora.ui.components.vyoraMarquee
 import com.zenoscripter.vyora.ui.experiences.LocalMusicExperiences
@@ -1003,7 +1004,7 @@ private fun MonoHomeContent(
             monoHomeFeed(model, feed, copy, strings, kit, heroCard, releaseCard, playlistShelves, albumShelf, newVideos, genreZones) { curatedOpen = true }
             favoriteRadioSection(homeRadio)
         }
-        PullToRefreshDefaults.LoadingIndicator(
+        VyoraRefreshIndicator(
             state = homePullState,
             isRefreshing = homeRefreshing,
             modifier = Modifier.align(Alignment.TopCenter).padding(top = statusTop + 16.dp)
