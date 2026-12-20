@@ -42,8 +42,8 @@ internal fun ColumnScope.RewindArtists(summary: RewindSummary, style: MusicExper
     Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.Bottom, horizontalArrangement = Arrangement.spacedBy(16.dp)) {
         Text("01", style = MaterialTheme.typography.displayLargeEmphasized, color = style.accent, fontSize = 80.sp, modifier = Modifier.weight(0.35f))
         ExperienceArtwork(artwork, artist.name, style,
-            Modifier.weight(0.65f).aspectRatio(0.85f).graphicsLayer { if (style.expressive) rotationZ = (1f - reveal) * 8f },
-            shape = if (style.expressive) MaterialShapes.Square.toShape() else style.shape)
+            Modifier.weight(0.65f).aspectRatio(0.85f),
+            shape = androidx.compose.foundation.shape.RoundedCornerShape(28.dp))
     }
     Text(artist.name, style = MaterialTheme.typography.displayMediumEmphasized, color = style.text)
     RewindStatLine(number.format(artist.listenedMs / 60_000L), strings.receiptMinutesListened, style)
@@ -78,16 +78,12 @@ private fun ColumnScope.RewindTrackCollage(tracks: List<ListeningInsightsTrack>,
         tracks.take(4).reversed().forEachIndexed { reverseIndex, track ->
             val index = minOf(3, tracks.lastIndex) - reverseIndex
             val active = index == selected
-            val shape = if (!style.expressive) style.shape else when (index % 3) {
-                0 -> MaterialShapes.Circle.toShape()
-                1 -> MaterialShapes.Square.toShape()
-                else -> MaterialShapes.Square.toShape()
-            }
+            val shape = androidx.compose.foundation.shape.RoundedCornerShape(24.dp)
             ExperienceArtwork(track.artworkUrl, track.title, style,
                 Modifier.size(if (index == 0) lead else maxWidth * 0.42f)
                     .align(when (index) { 0 -> Alignment.CenterStart; 1 -> Alignment.TopEnd; 2 -> Alignment.BottomEnd; else -> Alignment.BottomCenter })
                     .graphicsLayer {
-                        rotationZ = if (style.expressive) (index - 1) * 8f * reveal else 0f
+                        rotationZ = 0f
                         scaleX = if (active) 1f else 0.94f
                         scaleY = scaleX
                     }

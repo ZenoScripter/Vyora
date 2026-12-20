@@ -72,7 +72,7 @@ internal fun RewindChapterContent(chapter: RewindChapter, summary: RewindSummary
             RewindChapter.Time -> {
                 RewindEyebrow(strings.receiptMinutesListened, style)
                 val minutes = summary.snapshot.metrics.listenedMs / 60_000L
-                Box(Modifier.fillMaxWidth().clip(if (style.expressive) MaterialShapes.Square.toShape() else style.shape).background(style.accent).padding(horizontal = 32.dp, vertical = 48.dp)) {
+                Box(Modifier.fillMaxWidth().clip(androidx.compose.foundation.shape.RoundedCornerShape(28.dp)).background(style.accent).padding(horizontal = 32.dp, vertical = 48.dp)) {
                     Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
                         Text(
                             number.format((minutes * reveal.value.coerceIn(0f, 1f)).toLong()),
@@ -85,7 +85,7 @@ internal fun RewindChapterContent(chapter: RewindChapter, summary: RewindSummary
                         Text(strings.recapUnitMinutes, color = style.onAccent, style = MaterialTheme.typography.headlineLarge)
                     }
                 }
-                Text("${number.format(minutes / 60)} ${strings.recapUnitHours}", style = MaterialTheme.typography.displaySmall, color = style.text)
+                Text("${number.format(minutes / 60)} ${strings.recapUnitHours}", style = MaterialTheme.typography.headlineMedium, fontWeight = FontWeight.SemiBold, color = style.muted)
                 RewindStatLine(number.format(summary.snapshot.metrics.countedPlays), strings.statPlays, style)
                 RewindStatLine(number.format(summary.activeDays), strings.musicExperience(MusicExperienceText.ActiveDays), style)
                 RewindStatLine(number.format(summary.snapshot.metrics.distinctTracks), strings.statTracks, style)
@@ -117,23 +117,16 @@ internal fun RewindChapterContent(chapter: RewindChapter, summary: RewindSummary
 private fun ColumnScope.RewindOvertureArt(summary: RewindSummary, style: MusicExperienceStyle, reveal: Float) {
     val tracks = summary.snapshot.topTracks.take(3)
     if (tracks.isEmpty()) return
-    val morph = remember { Morph(MaterialShapes.Square.normalized(), MaterialShapes.Square.normalized()) }
-    BoxWithConstraints(Modifier.widthIn(max = 400.dp).fillMaxWidth().align(Alignment.CenterHorizontally).aspectRatio(1.15f), contentAlignment = Alignment.Center) {
-        val edge = maxWidth * 0.65f
-        tracks.drop(1).forEachIndexed { index, track ->
-            ExperienceArtwork(track.artworkUrl, track.title, style,
-                Modifier.size(maxWidth * 0.45f).align(if (index == 0) Alignment.BottomStart else Alignment.TopEnd)
-                    .graphicsLayer { rotationZ = if (style.expressive) (if (index == 0) -16f else 14f) * reveal else 0f },
-                shape = if (style.expressive) MaterialShapes.Circle.toShape() else style.shape)
-        }
-        val lead = tracks.first()
-        ExperienceArtwork(lead.artworkUrl, lead.title, style,
-            Modifier.size(edge).graphicsLayer { rotationZ = if (style.expressive) -7f + 7f * reveal else 0f },
-            shape = if (style.expressive) VyoraMorphShape(morph, reveal.coerceIn(0f, 1f)) else style.shape)
-        Surface(color = style.accent, contentColor = style.onAccent, shape = if (style.expressive) MaterialShapes.Circle.toShape() else style.shape,
-            modifier = Modifier.align(Alignment.BottomEnd).size(88.dp)) {
-            Box(contentAlignment = Alignment.Center) { Text("↻", style = MaterialTheme.typography.displayLarge, fontWeight = FontWeight.Black) }
-        }
+    val frame = androidx.compose.foundation.shape.RoundedCornerShape(24.dp)
+    Row(
+        Modifier.widthIn(max = 420.dp).fillMaxWidth().align(Alignment.CenterHorizontally)
+            .graphicsLayer { alpha = reveal.coerceIn(0f, 1f); translationY = (1f - reveal.coerceIn(0f, 1f)) * 24f },
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(12.dp)
+    ) {
+        tracks.getOrNull(1)?.let { ExperienceArtwork(it.artworkUrl, it.title, style, Modifier.weight(0.75f).aspectRatio(1f), frame) }
+        ExperienceArtwork(tracks.first().artworkUrl, tracks.first().title, style, Modifier.weight(1.3f).aspectRatio(1f), frame)
+        tracks.getOrNull(2)?.let { ExperienceArtwork(it.artworkUrl, it.title, style, Modifier.weight(0.75f).aspectRatio(1f), frame) }
     }
 }
 
