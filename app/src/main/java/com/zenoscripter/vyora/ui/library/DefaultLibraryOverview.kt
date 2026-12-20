@@ -4,6 +4,8 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
+import androidx.compose.foundation.border
+import androidx.compose.material.icons.rounded.ChevronRight
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.PaddingValues
@@ -139,14 +141,14 @@ internal fun LazyListScope.defaultLibraryOverview(
     onOpenSavedPlaylist: (SavedPlaylist) -> Unit
 ) {
     item(key = "default-library-overview") {
-        DefaultLibraryFavorites(
+        VyoraLibraryHero(
             tracks = favorites,
             onOpen = { onOpenCollection(SMART_COLLECTION_FAVORITES) },
             onPlay = onPlayFavorites
         )
     }
     item(key = "default-library-listening") {
-        DefaultLibraryListening(recent, mostPlayed, onOpenCollection)
+        VyoraLibraryQuick(recent, mostPlayed, onOpenCollection)
     }
     if (recent.isNotEmpty()) {
         item(key = "default-library-recent") {
@@ -204,7 +206,7 @@ internal fun LazyListScope.defaultLibraryOverview(
         val links = remember(entries, hasPlaylists) {
             entries.filterNot { it.category == LibraryCategory.Playlists && hasPlaylists }
         }
-        DefaultLibraryCategoryLinks(links, onOpenCategory)
+        VyoraLibraryCategoryList(links, onOpenCategory)
     }
 }
 
@@ -593,6 +595,155 @@ internal fun DefaultSmartCollectionHero(
                     style = VyoraType.metadata,
                     maxLines = 2,
                     overflow = TextOverflow.Ellipsis
+                )
+            }
+        }
+    }
+}
+
+
+@Composable
+private fun VyoraLibraryHero(tracks: List<Track>, onOpen: () -> Unit, onPlay: () -> Unit) {
+    val strings = LocalVyoraStrings.current
+    val scheme = MaterialTheme.colorScheme
+    val covers = remember(tracks) { tracks.covers(3) }
+    val shape = androidx.compose.foundation.shape.RoundedCornerShape(32.dp)
+    Box(
+        modifier = Modifier
+            .fillMaxWidth()
+            .clip(shape)
+            .background(
+                androidx.compose.ui.graphics.Brush.linearGradient(
+                    listOf(scheme.primary, scheme.tertiary)
+                )
+            )
+            .vyoraPressable(onClick = onOpen, role = Role.Button, pressedScale = VyoraPressScale.Surface)
+            .padding(22.dp)
+    ) {
+        Column(verticalArrangement = Arrangement.spacedBy(18.dp)) {
+            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(14.dp)) {
+                Box(
+                    Modifier.size(52.dp).clip(androidx.compose.foundation.shape.CircleShape)
+                        .background(scheme.onPrimary.copy(alpha = 0.22f)),
+                    contentAlignment = Alignment.Center
+                ) {
+                    Icon(Icons.Rounded.Favorite, contentDescription = null, tint = scheme.onPrimary, modifier = Modifier.size(26.dp))
+                }
+                Column(Modifier.weight(1f)) {
+                    Text(
+                        strings.favoritesPlain, color = scheme.onPrimary,
+                        style = MaterialTheme.typography.headlineMedium,
+                        fontWeight = androidx.compose.ui.text.font.FontWeight.Bold,
+                        maxLines = 1, overflow = TextOverflow.Ellipsis
+                    )
+                    Text(
+                        if (tracks.isNotEmpty()) strings.formatTrackCount(tracks.size) else strings.tapHeartToAdd,
+                        color = scheme.onPrimary.copy(alpha = 0.85f), style = MaterialTheme.typography.bodyMedium
+                    )
+                }
+            }
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                if (tracks.isNotEmpty()) {
+                    Box(
+                        Modifier.clip(androidx.compose.foundation.shape.RoundedCornerShape(50))
+                            .background(scheme.onPrimary)
+                            .vyoraPressable(onClick = onPlay, role = Role.Button)
+                            .padding(horizontal = 20.dp, vertical = 12.dp)
+                    ) {
+                        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                            Icon(Icons.Rounded.PlayArrow, contentDescription = null, tint = scheme.primary, modifier = Modifier.size(22.dp))
+                            Text(strings.playAll, color = scheme.primary, fontWeight = androidx.compose.ui.text.font.FontWeight.SemiBold)
+                        }
+                    }
+                }
+                Spacer(Modifier.weight(1f))
+                Row(horizontalArrangement = Arrangement.spacedBy((-18).dp)) {
+                    covers.forEach { url ->
+                        coil3.compose.AsyncImage(
+                            model = url, contentDescription = null,
+                            contentScale = androidx.compose.ui.layout.ContentScale.Crop,
+                            modifier = Modifier.size(56.dp).clip(androidx.compose.foundation.shape.CircleShape)
+                                .border(3.dp, scheme.primary, androidx.compose.foundation.shape.CircleShape)
+                        )
+                    }
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun VyoraLibraryQuick(recent: List<Track>, mostPlayed: List<Track>, onOpenCollection: (String) -> Unit) {
+    val strings = LocalVyoraStrings.current
+    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+        VyoraLibraryQuickCard(strings.recent, strings.formatTrackCount(recent.size), Icons.Rounded.History, Modifier.weight(1f)) {
+            onOpenCollection(SMART_COLLECTION_RECENT)
+        }
+        VyoraLibraryQuickCard(strings.pulsePlays, strings.formatTrackCount(mostPlayed.size), Icons.Rounded.Replay, Modifier.weight(1f)) {
+            onOpenCollection(SMART_COLLECTION_MOST_PLAYED)
+        }
+    }
+}
+
+@Composable
+private fun VyoraLibraryQuickCard(title: String, detail: String, icon: androidx.compose.ui.graphics.vector.ImageVector, modifier: Modifier, onClick: () -> Unit) {
+    val scheme = MaterialTheme.colorScheme
+    val shape = androidx.compose.foundation.shape.RoundedCornerShape(24.dp)
+    Row(
+        modifier = modifier
+            .clip(shape)
+            .background(scheme.surfaceContainerHigh)
+            .border(1.dp, scheme.outlineVariant.copy(alpha = 0.5f), shape)
+            .vyoraPressable(onClick = onClick, role = Role.Button, pressedScale = VyoraPressScale.Tile)
+            .padding(14.dp),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(12.dp)
+    ) {
+        Box(
+            Modifier.size(42.dp).clip(androidx.compose.foundation.shape.CircleShape).background(scheme.secondaryContainer),
+            contentAlignment = Alignment.Center
+        ) { Icon(icon, contentDescription = null, tint = scheme.onSecondaryContainer, modifier = Modifier.size(22.dp)) }
+        Column(Modifier.weight(1f)) {
+            Text(title, color = scheme.onSurface, style = MaterialTheme.typography.titleSmall, fontWeight = androidx.compose.ui.text.font.FontWeight.SemiBold, maxLines = 1, overflow = TextOverflow.Ellipsis)
+            Text(detail, color = scheme.onSurfaceVariant, style = MaterialTheme.typography.bodySmall, maxLines = 1, overflow = TextOverflow.Ellipsis)
+        }
+    }
+}
+
+@Composable
+private fun VyoraLibraryCategoryList(entries: List<LibrarySectionEntry>, onOpen: (LibraryCategory) -> Unit) {
+    if (entries.isEmpty()) return
+    val scheme = MaterialTheme.colorScheme
+    val strings = LocalVyoraStrings.current
+    val shape = androidx.compose.foundation.shape.RoundedCornerShape(28.dp)
+    Column(
+        Modifier.fillMaxWidth().clip(shape).background(scheme.surfaceContainerLow)
+            .border(1.dp, scheme.outlineVariant.copy(alpha = 0.5f), shape)
+    ) {
+        entries.forEachIndexed { index, entry ->
+            val title = entry.category.libraryLabel(strings)
+            Row(
+                Modifier.fillMaxWidth()
+                    .vyoraPressable(onClick = { onOpen(entry.category) }, role = Role.Button, pressedScale = VyoraPressScale.Tile)
+                    .padding(horizontal = 18.dp, vertical = 14.dp),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(16.dp)
+            ) {
+                Box(
+                    Modifier.size(44.dp).clip(androidx.compose.foundation.shape.RoundedCornerShape(14.dp)).background(scheme.primaryContainer),
+                    contentAlignment = Alignment.Center
+                ) { Icon(entry.category.sectionIcon(), contentDescription = null, tint = scheme.onPrimaryContainer, modifier = Modifier.size(24.dp)) }
+                Column(Modifier.weight(1f)) {
+                    Text(title, color = scheme.onSurface, style = MaterialTheme.typography.titleMedium, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                    if (entry.summary.isNotBlank() && entry.summary != title) {
+                        Text(entry.summary, color = scheme.onSurfaceVariant, style = MaterialTheme.typography.bodySmall, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                    }
+                }
+                Icon(Icons.Rounded.ChevronRight, contentDescription = null, tint = scheme.onSurfaceVariant)
+            }
+            if (index < entries.lastIndex) {
+                androidx.compose.material3.HorizontalDivider(
+                    Modifier.padding(start = 80.dp, end = 18.dp), color = scheme.outlineVariant.copy(alpha = 0.4f)
                 )
             }
         }
