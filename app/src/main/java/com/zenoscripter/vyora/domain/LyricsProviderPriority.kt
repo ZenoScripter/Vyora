@@ -8,8 +8,11 @@ enum class LyricsProviderId(val storageValue: String) {
     LRCLIB_EXACT("lrclib_exact"),
     LRCLIB_SEARCH("lrclib_search"),
     LYRICS_PLUS("lyrics_plus"),
+    BOIDU("boidu"),
+    UNISON("unison"),
     BINIMUM("binimum"),
     NETEASE("netease"),
+    QQ_MUSIC("qq_music"),
     KUGOU("kugou"),
     YOUTUBE_TRANSCRIPT("youtube_transcript"),
     JIOSAAVN("jiosaavn"),
@@ -24,6 +27,9 @@ enum class LyricsProviderId(val storageValue: String) {
             LYRICS_PLUS -> clean.startsWith("LyricsPlus", ignoreCase = true)
             BINIMUM -> clean.startsWith("Binimum", ignoreCase = true)
             NETEASE -> clean.startsWith("NetEase", ignoreCase = true)
+            BOIDU -> clean.startsWith("Boidu", ignoreCase = true)
+            UNISON -> clean.startsWith("Unison", ignoreCase = true)
+            QQ_MUSIC -> clean.startsWith("QQ Music", ignoreCase = true)
             KUGOU -> clean.startsWith("Kugou", ignoreCase = true)
             JIOSAAVN -> clean.startsWith("JioSaavn", ignoreCase = true)
             YOUTUBE_TRANSCRIPT -> clean.startsWith("YouTube Transcript", ignoreCase = true)
@@ -37,8 +43,11 @@ enum class LyricsProviderId(val storageValue: String) {
             LRCLIB_EXACT,
             LRCLIB_SEARCH,
             LYRICS_PLUS,
+            BOIDU,
+            UNISON,
             BINIMUM,
             NETEASE,
+            QQ_MUSIC,
             KUGOU,
             YOUTUBE_TRANSCRIPT,
             JIOSAAVN,
