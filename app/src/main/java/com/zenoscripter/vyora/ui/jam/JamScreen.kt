@@ -959,17 +959,22 @@ private fun JamCard(content: @Composable () -> Unit) {
         ) { content() }
         return
     }
-    ElevatedCard(
-        colors = CardDefaults.elevatedCardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerLow),
-        shape = MaterialTheme.shapes.extraLarge,
-        modifier = Modifier.fillMaxWidth()
+    val cardColors = MaterialTheme.colorScheme
+    val cardShape = androidx.compose.foundation.shape.RoundedCornerShape(28.dp)
+    Column(
+        modifier = Modifier
+            .fillMaxWidth()
+            .clip(cardShape)
+            .background(
+                androidx.compose.ui.graphics.Brush.verticalGradient(
+                    listOf(cardColors.surfaceContainerHigh, cardColors.surfaceContainerLow)
+                )
+            )
+            .border(1.dp, cardColors.outlineVariant.copy(alpha = 0.55f), cardShape)
+            .padding(22.dp),
+        verticalArrangement = Arrangement.spacedBy(18.dp)
     ) {
-        Column(
-            modifier = Modifier.padding(20.dp),
-            verticalArrangement = Arrangement.spacedBy(16.dp)
-        ) {
-            content()
-        }
+        content()
     }
 }
 
@@ -992,8 +997,8 @@ private fun JamCardTitle(text: String, icon: ImageVector, seed: Color, shape: Ro
     ) {
         Box(
             modifier = Modifier
-                .size(44.dp)
-                .background(tone.softContainer, shape.toShape())
+                .size(46.dp)
+                .background(tone.softContainer, androidx.compose.foundation.shape.RoundedCornerShape(15.dp))
                 .clearAndSetSemantics { },
             contentAlignment = Alignment.Center
         ) {
