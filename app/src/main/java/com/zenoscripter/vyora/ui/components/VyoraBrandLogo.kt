@@ -54,7 +54,8 @@ internal fun rememberVyoraLogoPainter(
     darkSurface: Boolean = MaterialTheme.colorScheme.surface.luminance() < 0.5f
 ): Painter {
     val base = painterResource(R.drawable.vyora_logo)
-    val colors = rememberSelectedAppIcon().logoColors(darkSurface) ?: return base
+    val ink = if (darkSurface) Color.White else Color(0xFF111114)
+    val colors = rememberSelectedAppIcon().logoColors(darkSurface) ?: (ink to ink)
     return remember(base, colors) { TintedLogoPainter(base, colors) }
 }
 
@@ -79,11 +80,8 @@ internal fun DrawScope.drawTintedLogo(colors: Pair<Color, Color>, left: Float, t
 }
 
 internal fun android.graphics.Canvas.drawVyoraLogo(logo: Bitmap, target: RectF, paint: android.graphics.Paint, darkSurface: Boolean) {
-    val colors = selectedAppIcon.tint?.logoColors(darkSurface)
-    if (colors == null) {
-        drawBitmap(logo, null, target, paint)
-        return
-    }
+    val ink = if (darkSurface) 0xFFFFFFFFL else 0xFF111114L
+    val colors = selectedAppIcon.tint?.logoColors(darkSurface) ?: (ink to ink)
     val layer = saveLayer(target, null)
     drawBitmap(logo, null, target, paint)
     val tint = android.graphics.Paint(android.graphics.Paint.ANTI_ALIAS_FLAG).apply {
