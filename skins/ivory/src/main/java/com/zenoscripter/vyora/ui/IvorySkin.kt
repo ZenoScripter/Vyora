@@ -154,7 +154,7 @@ private fun IvoryHeroBackdrop(hero: StudioHero, modifier: Modifier) {
             .drawWithContent { drawContent(); drawRect(fade, blendMode = BlendMode.DstIn) }
     ) {
         if (hero.artistArtworkUrl.isNotBlank()) {
-            AsyncImage(hero.artistArtworkUrl, contentDescription = null, contentScale = ContentScale.Crop, alignment = Alignment.TopCenter, modifier = Modifier.fillMaxSize())
+            AsyncImage(rememberHeroModel(hero.artistArtworkUrl), contentDescription = null, contentScale = ContentScale.Crop, alignment = Alignment.TopCenter, modifier = Modifier.fillMaxSize())
         } else {
             CoverImage(hero.track, Modifier.fillMaxSize(), highRes = true)
         }
