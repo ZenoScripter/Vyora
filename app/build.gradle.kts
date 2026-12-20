@@ -345,13 +345,6 @@ ksp {
     arg("room.schemaLocation", "$projectDir/schemas")
 }
 
-configurations.configureEach {
-    exclude(group = "com.google.protobuf", module = "protobuf-javalite")
-    // The extractor ships the full protobuf-java, which already contains DescriptorProtos; Firebase's
-    // protolite-well-known-types carries a second copy and fails checkReleaseDuplicateClasses.
-    exclude(group = "com.google.firebase", module = "protolite-well-known-types")
-}
-
 dependencies {
     // Accounts, friends and chat (Firebase). Config: app/google-services.json.
     implementation(platform(libs.firebase.bom))
