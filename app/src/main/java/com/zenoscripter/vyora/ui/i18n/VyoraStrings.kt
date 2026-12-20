@@ -1018,6 +1018,9 @@ class VyoraStrings private constructor(
         LyricsProviderId.BINIMUM -> value("lyricsProviderBinimum")
         LyricsProviderId.NETEASE -> "NetEase Cloud Music"
         LyricsProviderId.KUGOU -> "Kugou"
+        LyricsProviderId.BOIDU -> "Boidu"
+        LyricsProviderId.UNISON -> "Unison"
+        LyricsProviderId.QQ_MUSIC -> "QQ Music"
         LyricsProviderId.JIOSAAVN -> "JioSaavn"
         LyricsProviderId.YOUTUBE_TRANSCRIPT -> value("lyricsProviderYoutubeTranscript")
         LyricsProviderId.LYRICS_OVH -> value("lyricsProviderLyricsOvh")
