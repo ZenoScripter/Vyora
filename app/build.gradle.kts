@@ -347,6 +347,9 @@ ksp {
 
 configurations.configureEach {
     exclude(group = "com.google.protobuf", module = "protobuf-javalite")
+    // The extractor ships the full protobuf-java, which already contains DescriptorProtos; Firebase's
+    // protolite-well-known-types carries a second copy and fails checkReleaseDuplicateClasses.
+    exclude(group = "com.google.firebase", module = "protolite-well-known-types")
 }
 
 dependencies {
