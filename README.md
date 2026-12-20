@@ -1,278 +1,156 @@
 <div align="center">
 
-<picture>
-  <source media="(prefers-color-scheme: light)" srcset="docs/assets/vyora-github-banner-light.webp?v=galaxy-s25-ultra-20261102">
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/vyora-github-banner.webp?v=galaxy-s25-ultra-20261102">
-  <img src="docs/assets/vyora-github-banner.webp?v=galaxy-s25-ultra-20261102" alt="Vyora" width="100%">
-</picture>
+<img src="docs/assets/vyora/banner.png" alt="Vyora" width="100%">
 
-# Vyora
+<br><br>
 
-**A music player for Android, Android TV, Windows and Linux that plays what you stream and what you already own.**
+[![Release](https://img.shields.io/github/v/release/ZenoScripter/Vyora?style=for-the-badge&color=6C63FF&label=Rilis)](https://github.com/ZenoScripter/Vyora/releases/latest)
+[![Lisensi](https://img.shields.io/badge/Lisensi-GPLv3-0B0B0D?style=for-the-badge)](LICENSE)
+[![Platform](https://img.shields.io/badge/Android-8.0%2B-3DDC84?style=for-the-badge&logo=android&logoColor=white)](https://github.com/ZenoScripter/Vyora/releases/latest)
+[![Stars](https://img.shields.io/github/stars/ZenoScripter/Vyora?style=for-the-badge&color=F5C518)](https://github.com/ZenoScripter/Vyora/stargazers)
 
-Play streamed tracks and local files from one library, with offline downloads and synced lyrics. You don't need a Vyora account, and there are no ads or telemetry.
+**Pemutar musik Android yang gratis, tanpa iklan, dan tanpa pelacakan.**
+Lirik tersinkron kata demi kata, unduhan offline, dan mendengarkan bareng di banyak perangkat.
 
-<p>
-  <a href="https://github.com/ZenoScripter/Vyora/releases/latest"><picture><source media="(prefers-color-scheme: light) and (max-width: 600px), (max-width: 1100px) and (hover: none) and (pointer: coarse) and (prefers-color-scheme: light)" srcset="docs/assets/vyora-release-mobile-light.svg?v=m3-mobile-compact-2"><source media="(max-width: 600px), (max-width: 1100px) and (hover: none) and (pointer: coarse)" srcset="docs/assets/vyora-release-mobile.svg?v=m3-mobile-compact-2"><source media="(prefers-color-scheme: light)" srcset="docs/assets/vyora-release-light.svg?v=m3-expressive-4"><img src="docs/assets/vyora-release.svg?v=m3-expressive-4" alt="Latest release"></picture></a>&nbsp;
-  <a href="LICENSE"><picture><source media="(prefers-color-scheme: light) and (max-width: 600px), (max-width: 1100px) and (hover: none) and (pointer: coarse) and (prefers-color-scheme: light)" srcset="docs/assets/vyora-license-mobile-light.svg?v=m3-mobile-compact-2"><source media="(max-width: 600px), (max-width: 1100px) and (hover: none) and (pointer: coarse)" srcset="docs/assets/vyora-license-mobile.svg?v=m3-mobile-compact-2"><source media="(prefers-color-scheme: light)" srcset="docs/assets/vyora-license-light.svg?v=m3-expressive-4"><img src="docs/assets/vyora-license.svg?v=m3-expressive-4" alt="GPL-3.0 License"></picture></a>&nbsp;
-  <a href="https://vyora.dpdns.org/docs/"><picture><source media="(prefers-color-scheme: light) and (max-width: 600px), (max-width: 1100px) and (hover: none) and (pointer: coarse) and (prefers-color-scheme: light)" srcset="docs/assets/vyora-wiki-mobile-light.svg?v=m3-mobile-compact-2"><source media="(max-width: 600px), (max-width: 1100px) and (hover: none) and (pointer: coarse)" srcset="docs/assets/vyora-wiki-mobile.svg?v=m3-mobile-compact-2"><source media="(prefers-color-scheme: light)" srcset="docs/assets/vyora-wiki-light.svg?v=m3-expressive-4"><img src="docs/assets/vyora-wiki.svg?v=m3-expressive-4" alt="Vyora Documentation"></picture></a>
-</p>
-
-<p align="center">
-  <a href="https://trendshift.io/repositories/204798?utm_source=repository-badge&amp;utm_medium=badge&amp;utm_campaign=badge-repository-204798" target="_blank" rel="noopener noreferrer"><picture><source media="(max-width: 600px), (max-width: 1100px) and (hover: none) and (pointer: coarse)" srcset="docs/assets/vyora-trendshift-kotlin-mobile.svg?v=2"><img src="https://trendshift.io/api/badge/trendshift/repositories/204798/daily?language=Kotlin" alt="Vyora daily Kotlin trending ranking on Trendshift"></picture></a>
-  <a href="https://trendshift.io/repositories/204798?utm_source=repository-badge&amp;utm_medium=badge&amp;utm_campaign=badge-repository-204798" target="_blank" rel="noopener noreferrer"><picture><source media="(max-width: 600px), (max-width: 1100px) and (hover: none) and (pointer: coarse)" srcset="docs/assets/vyora-trendshift-github-mobile.svg?v=2"><img src="https://trendshift.io/api/badge/repositories/204798" alt="Vyora GitHub Trending ranking on Trendshift"></picture></a>
-</p>
-
-<p align="center"><b>Get Vyora</b></p>
-
-<p align="center">
-  <a href="https://github.com/ZenoScripter/Vyora/releases/latest"><picture><source media="(prefers-color-scheme: light) and (max-width: 600px), (max-width: 1100px) and (hover: none) and (pointer: coarse) and (prefers-color-scheme: light)" srcset="docs/assets/vyora-github-download-mobile-light.svg?v=m3-mobile-grid-2"><source media="(max-width: 600px), (max-width: 1100px) and (hover: none) and (pointer: coarse)" srcset="docs/assets/vyora-github-download-mobile.svg?v=m3-mobile-grid-2"><source media="(prefers-color-scheme: light)" srcset="docs/assets/vyora-github-download-light.svg?v=m3-expressive-5"><img src="docs/assets/vyora-github-download.svg?v=m3-expressive-5" alt="Download Vyora from GitHub Releases"></picture></a><a href="https://f-droid.org/packages/com.zenoscripter.vyora/"><picture><source media="(prefers-color-scheme: light) and (max-width: 600px), (max-width: 1100px) and (hover: none) and (pointer: coarse) and (prefers-color-scheme: light)" srcset="docs/assets/vyora-fdroid-mobile-light.svg?v=m3-mobile-grid-2"><source media="(max-width: 600px), (max-width: 1100px) and (hover: none) and (pointer: coarse)" srcset="docs/assets/vyora-fdroid-mobile.svg?v=m3-mobile-grid-2"><source media="(prefers-color-scheme: light)" srcset="docs/assets/vyora-fdroid-light.svg?v=m3-expressive-5"><img src="docs/assets/vyora-fdroid.svg?v=m3-expressive-5" alt="Get Vyora on F-Droid"></picture></a><a href="https://www.openapk.net/vyora/com.zenoscripter.vyora/"><picture><source media="(prefers-color-scheme: light) and (max-width: 600px), (max-width: 1100px) and (hover: none) and (pointer: coarse) and (prefers-color-scheme: light)" srcset="docs/assets/vyora-openapk-mobile-light.svg?v=m3-mobile-grid-2"><source media="(max-width: 600px), (max-width: 1100px) and (hover: none) and (pointer: coarse)" srcset="docs/assets/vyora-openapk-mobile.svg?v=m3-mobile-grid-2"><source media="(prefers-color-scheme: light)" srcset="docs/assets/vyora-openapk-light.svg?v=m3-expressive-5"><img src="docs/assets/vyora-openapk.svg?v=m3-expressive-5" alt="Get Vyora on OpenAPK"></picture></a><a href="https://apps.obtainium.imranr.dev/redirect.html?r=obtainium://add/https://github.com/ZenoScripter/Vyora"><picture><source media="(prefers-color-scheme: light) and (max-width: 600px), (max-width: 1100px) and (hover: none) and (pointer: coarse) and (prefers-color-scheme: light)" srcset="docs/assets/vyora-obtainium-download-mobile-light.svg?v=m3-mobile-grid-2"><source media="(max-width: 600px), (max-width: 1100px) and (hover: none) and (pointer: coarse)" srcset="docs/assets/vyora-obtainium-download-mobile.svg?v=m3-mobile-grid-2"><source media="(prefers-color-scheme: light)" srcset="docs/assets/vyora-obtainium-download-light.svg?v=m3-expressive-5"><img src="docs/assets/vyora-obtainium-download.svg?v=m3-expressive-5" alt="Install Vyora with Obtainium"></picture></a>
-</p>
+[**Unduh APK**](https://github.com/ZenoScripter/Vyora/releases/latest) &nbsp;•&nbsp;
+[Fitur](#fitur) &nbsp;•&nbsp;
+[Tampilan](#tampilan) &nbsp;•&nbsp;
+[Build](#build-dari-sumber) &nbsp;•&nbsp;
+[Dukung pengembangan](#dukung-pengembangan) &nbsp;•&nbsp;
+[Kredit](#author--kredit)
 
 </div>
 
 ---
 
-> [!IMPORTANT]
-> **Lawful use. No piracy.** This is an independent open-source music player. The project does not run a music-hosting service, has no affiliation with third-party providers, and does not support or promote piracy. Only stream, download or share content when you have the rights to do so, and follow each service's terms. Finding something online does not give you permission to use it. The full [Legal Notice](docs/legal/LEGAL.md) applies alongside this README.
+## Kenapa Vyora?
 
-## Why Vyora?
+- **Gratis dan bersih.** Tanpa iklan, tanpa pelacakan, tanpa akun wajib.
+- **Satu pemutar untuk semuanya.** Jutaan lagu, podcast, dan radio dalam satu aplikasi yang tidak mengganggu.
+- **Dibuat untuk didengarkan.** Pemutaran tanpa jeda, lirik tersinkron, dan tampilan yang bisa kamu ganti sesuai selera.
+- **Privat.** Statistik dan riwayat dengarmu dihitung di perangkat, tidak dikirim ke mana pun.
+- **Terbuka.** Kode sumber tersedia penuh di bawah lisensi GPL v3.
 
-I started this project because I wanted a music player I enjoy opening every day on my phone and PC. I needed fast playback and layouts I could customize, without locking my files or listening history inside a closed service.
-
-The player can match tracks to 320 kbps audio on JioSaavn and play optional lossless FLAC on Android and Desktop after checking the track details and audio quality. If no match passes the check, playback falls back to the standard source while your queue, synced lyrics and history stay tied to the original track.
-
-Offline downloads save to your storage as standard audio files with embedded metadata, cover art and lyrics, so any other player can read them too. Your playlists, favorites, Queue Spaces and listening statistics stay in a local database on your device instead of a remote server. **Vyora Vault** backs all of that up into one local file you can restore on Android or Desktop.
-
-YouTube Music sign-in is optional. Connecting your account adds personal mixes and two-way playlist sync, and your imported music stays on your device if you sign out later. On Android, you can also import playlists from Spotify, Apple Music, Deezer or local files.
-
-Android, Windows and Linux share a Kotlin and Compose Multiplatform codebase. You can customize almost every part of the interface, including ten extra Android skins, nine Player Deck styles, a 10-band or parametric EQ with AutoEQ headphone profiles, and Studios for the theme, mini player, navigation bar and widgets.
-
-I maintain the project independently alongside contributors who translate the app into 47 languages, report bugs, test builds and suggest ideas.
-
----
-
-## Interface & screenshots
+## Tampilan
 
 <div align="center">
-
-<a href="docs/assets/showcase/vyora_street_banner_2160x810.webp"><img src="docs/assets/showcase/vyora_street_banner_2160x810.webp?v=20261102-suono-in-movimento" width="100%" alt="Vyora music player for Android, Windows and Linux" /></a>
-
-<p><sub>A closer look at Vyora for Android. Click any row to open it full size.</sub></p>
-
-<p>
-  <a href="docs/assets/showcase/readme/row-01-studio.webp"><picture>
-    <source media="(max-width: 600px), (max-width: 1100px) and (hover: none) and (pointer: coarse)" srcset="docs/assets/showcase/readme/row-01-studio-mobile.webp?v=m3-cards-23">
-    <img src="docs/assets/showcase/readme/row-01-studio.webp?v=m3-cards-23" width="900" alt="Vyora for Android: personalized home built from your plays, gapless playback and word-by-word live lyrics. No ads or tracking.">
-  </picture></a>
-</p>
-
-<p>
-  <a href="docs/assets/showcase/readme/row-02-studio.webp"><picture>
-    <source media="(max-width: 600px), (max-width: 1100px) and (hover: none) and (pointer: coarse)" srcset="docs/assets/showcase/readme/row-02-studio-mobile.webp?v=m3-cards-32">
-    <img src="docs/assets/showcase/readme/row-02-studio.webp?v=m3-cards-32" width="900" alt="Discover more, instant search results, artist pages and curated playlists.">
-  </picture></a>
-</p>
-
-<p>
-  <a href="docs/assets/showcase/readme/row-03-studio.webp"><picture>
-    <source media="(max-width: 600px), (max-width: 1100px) and (hover: none) and (pointer: coarse)" srcset="docs/assets/showcase/readme/row-03-studio-mobile.webp?v=m3-cards-32">
-    <img src="docs/assets/showcase/readme/row-03-studio.webp?v=m3-cards-32" width="900" alt="Albums with offline downloads, swipe discovery, moods, genres and audio quality settings.">
-  </picture></a>
-</p>
-
-<p>
-  <a href="docs/assets/showcase/readme/row-04-studio.webp"><picture>
-    <source media="(max-width: 600px), (max-width: 1100px) and (hover: none) and (pointer: coarse)" srcset="docs/assets/showcase/readme/row-04-studio-mobile.webp?v=m3-cards-40">
-    <img src="docs/assets/showcase/readme/row-04-studio.webp?v=m3-cards-40" width="900" alt="Unified library, Top 100 and city charts, skin customization and Spotify Style.">
-  </picture></a>
-</p>
-
-<p>
-  <a href="docs/assets/showcase/readme/row-05-studio.webp"><picture>
-    <source media="(max-width: 600px), (max-width: 1100px) and (hover: none) and (pointer: coarse)" srcset="docs/assets/showcase/readme/row-05-studio-mobile.webp?v=m3-cards-31">
-    <img src="docs/assets/showcase/readme/row-05-studio.webp?v=m3-cards-31" width="900" alt="In-app updates, on-device listening insights, shared listening with Unison over Wi-Fi and Your Year in Music.">
-  </picture></a>
-</p>
-
-<p>
-  <a href="docs/assets/showcase/readme/desktop-studio.webp"><picture>
-    <source media="(max-width: 600px), (max-width: 1100px) and (hover: none) and (pointer: coarse)" srcset="docs/assets/showcase/readme/desktop-studio-mobile.webp?v=m3-cards-4">
-    <img src="docs/assets/showcase/readme/desktop-studio.webp?v=m3-cards-4" width="900" alt="Vyora Desktop app for Windows and Linux.">
-  </picture></a>
-</p>
-
+<table>
+  <tr>
+    <td align="center"><img src="docs/screenshots/rewind-poster.jpg" width="200"><br><sub><b>Rewind</b><br>Tahunmu dalam musik</sub></td>
+    <td align="center"><img src="docs/screenshots/rewind-top-artist.jpg" width="200"><br><sub><b>Artis teratas</b><br>Rekap tahunan</sub></td>
+    <td align="center"><img src="docs/screenshots/koleksi-denyut.jpg" width="200"><br><sub><b>Denyut Mendengarkan</b><br>Statistik privat</sub></td>
+  </tr>
+  <tr>
+    <td align="center"><img src="docs/screenshots/unison.jpg" width="200"><br><sub><b>Unison</b><br>Banyak perangkat, satu suara</sub></td>
+    <td align="center"><img src="docs/screenshots/dukung-qris.jpg" width="200"><br><sub><b>Dukung Vyora</b><br>Donasi lewat QRIS</sub></td>
+    <td></td>
+  </tr>
+</table>
 </div>
 
-## Features
+> Screenshot dapat diganti kapan saja: timpa file dengan nama yang sama di `docs/screenshots/`.
 
-### Playback & audio
+## Fitur
 
-- Optional 320 kbps track matching and **lossless FLAC** streaming
-- Native playback with Media3 and ExoPlayer on Android and libVLC on Windows and Linux
-- Gapless playback, crossfade, pitch and speed control and A-B section loop
-- **AutoMix** beta on Android, with beat-matched transitions planned from on-device tempo and key detection
-- Experimental **PureDirect** USB DAC output on Android, which sends decoded PCM to the DAC at the source sample rate without the Android mixer
-- 10-band graphic and parametric EQ with **AutoEQ** headphone profiles and curve import or export
-- ReplayGain, per-output audio latency offset and beat-synced FFT visualizer
-- Google Cast, Xiaomi Mi Play output switching, sleep timer and Gentle Wake alarms
+### Pemutaran dan audio
+- Pemutaran tanpa jeda dengan mesin audio lengkap.
+- Equalizer dengan preset AutoEQ untuk berbagai headphone.
+- Lewati segmen otomatis (SponsorBlock) dan judul komunitas (DeArrow).
 
-### Library & offline
+### Lirik
+- **Lirik tersinkron kata demi kata.**
+- **13 penyedia lirik** dengan urutan prioritas yang bisa diatur: YouTube Music, LRCLIB (Exact dan Search), LyricsPlus, Boidu, Unison, Binimum, NetEase, QQ Music, Kugou, YouTube Transcript, JioSaavn, dan Lyrics.ovh.
 
-- Local files and streamed tracks in the same playlists, favorites, history and **Queue Spaces**
-- Optional YouTube Music sign-in with personal mixes and two-way playlist sync
-- Playlist import from Spotify, Apple Music, Deezer and local files, plus file export
-- Offline downloads saved as audio files with embedded cover art, tags and lyrics
-- **Vyora Vault** local backups and restores for playlists, favorites, history and settings
+### Koleksi dan offline
+- Unduhan offline lengkap dengan sampul dan tag.
+- Koleksi pribadi: Favorit, Baru ditemukan, Pemutaran, Playlist, Album, dan Artis.
+- Riwayat dengar dan **Denyut Mendengarkan**, statistik privat di perangkat.
 
-### Lyrics & discovery
+### Penemuan
+- **Orbit**: rak lagu yang paling sering kamu putar.
+- **Rewind** tahunan, rekap musikmu dalam kartu yang bisa dibagikan.
+- Jelajahi, podcast, dan radio langsung.
 
-- Word-by-word BetterLyrics TTML and LRCLIB synced lyrics with tap-to-seek, romanization, custom LRC and Story cards
-- Audio and video switching with subtitles, SponsorBlock, DeArrow, motion artwork and Ambient mode
-- Personalized Home, Mix Lab mixes, Swipe Samples, genres, Top 100 and city charts
-- Live radio, podcasts and in-app music news
-- Track credits, artist bios and song recognition from the microphone or device audio
+### Bersama
+- **Unison**: dengarkan bareng di banyak perangkat lewat jaringan Wi-Fi yang sama, dengan mode host, tamu boleh menambah lagu, atau kolaboratif.
 
-### Design & customization
+### Kustomisasi
+- **11 tampilan beranda** (skin) yang bisa dipilih kapan saja.
+- Tema terang dan gelap, serta pilihan ikon aplikasi.
+- Banyak bahasa.
 
-- Ten extra skins, wallpaper Dynamic color and glass blur back to Android 8
-- Nine **Player Deck** styles including the interactive Turntable platter, with cover art framed around faces
-- **Studios** to customize themes, mini player, navigation bar and widgets
+## Pasang
 
-### System & integrations
+1. Buka halaman [Releases](https://github.com/ZenoScripter/Vyora/releases/latest).
+2. Unduh file APK terbaru.
+3. Buka file tersebut dan izinkan pemasangan dari sumber ini bila diminta.
 
-- **Unison** shared listening over local Wi-Fi
-- On-device listening stats and **Rewind** recaps, with optional Last.fm and ListenBrainz scrobbling
-- Android Auto, home screen widgets, Quick Settings tile, HyperOS 3 Super Island lyrics and OriginOS Atomic Island
-- Android TV mode in the same APK, with side navigation, a full-screen player and a visible focus ring for the remote. It turns on by itself on a TV, and Settings can set it to Always or Never.
-- Desktop always-on-top mini player, `vyora://` deep links, global media keys and MPRIS
-- In-app updates on Android GitHub builds and SHA-256 verified updates on Windows
+Kebutuhan: Android 8.0 atau lebih baru.
 
-## Translations
-
-Contributors have translated Vyora into **47 languages** across Android, Windows and Linux. If you spot a mistranslation or want to help with your language, you can edit translations in your browser on Crowdin without any Git setup. The [localization guide](docs/LOCALIZATION.md) covers the details.
-
-<div align="center">
-  <a href="https://crowdin.com/project/vyora"><picture>
-    <source media="(max-width: 640px) and (prefers-color-scheme: light), (max-width: 1100px) and (hover: none) and (pointer: coarse) and (prefers-color-scheme: light)" srcset="docs/assets/vyora-translations-chart-mobile-light.svg?v=1">
-    <source media="(max-width: 640px) and (prefers-color-scheme: dark), (max-width: 1100px) and (hover: none) and (pointer: coarse) and (prefers-color-scheme: dark)" srcset="docs/assets/vyora-translations-chart-mobile.svg?v=1">
-    <source media="(prefers-color-scheme: light)" srcset="docs/assets/vyora-translations-chart-light.svg?v=1">
-    <source media="(prefers-color-scheme: dark)" srcset="docs/assets/vyora-translations-chart.svg?v=1">
-    <img src="docs/assets/vyora-translations-chart.svg?v=1" alt="Vyora localized strings by feature across 47 languages" width="900">
-  </picture></a>
-</div>
-
-<p align="center">
-  <a href="https://crowdin.com/project/vyora"><picture><source media="(prefers-color-scheme: light) and (max-width: 600px), (max-width: 1100px) and (hover: none) and (pointer: coarse) and (prefers-color-scheme: light)" srcset="docs/assets/vyora-crowdin-mobile-light.svg?v=m3-sky-2"><source media="(max-width: 600px), (max-width: 1100px) and (hover: none) and (pointer: coarse)" srcset="docs/assets/vyora-crowdin-mobile.svg?v=m3-sky-2"><source media="(prefers-color-scheme: light)" srcset="docs/assets/vyora-crowdin-light.svg?v=m3-sky-2"><img src="docs/assets/vyora-crowdin.svg?v=m3-sky-2" alt="Help translate Vyora on Crowdin"></picture></a>
-</p>
-
-## Contributing
-
-Contributions are welcome for bug fixes, documentation, translations, accessibility, and new features. Start with the [First Steps guide](.github/CONTRIBUTING.md), check the [contributor roadmap](https://vyora.dpdns.org/docs/roadmap/#open-to-contributors), and open an [issue](https://github.com/ZenoScripter/Vyora/issues) before larger or architectural changes. Report security vulnerabilities privately through the [security policy](.github/SECURITY.md).
-
-The Android app in `app/` requires JDK 17, and the Desktop app in `desktop/` requires JDK 21. See [desktop/README.md](desktop/README.md) for Windows and Linux setup, [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for codebase structure, and the [project documentation](https://vyora.dpdns.org/docs/) for developer guides.
+## Build dari sumber
 
 ```bash
+git clone https://github.com/ZenoScripter/Vyora.git
+cd Vyora
 ./gradlew :app:assembleDebug
 ```
 
-### Contributors
+Build rilis yang ditandatangani lewat GitHub Actions memerlukan secret berikut
+(**Settings → Secrets and variables → Actions**):
 
-Thanks to everyone who helped build and translate Vyora.
+| Secret | Fungsi |
+|---|---|
+| `VYORA_KEYSTORE_BASE64` | Keystore `.jks` dalam base64 |
+| `VYORA_KEYSTORE_PASSWORD` | Password keystore |
+| `VYORA_KEY_ALIAS` | Alias key |
+| `VYORA_KEY_PASSWORD` | Password key |
+| `YOUTUBE_INNERTUBE_API_KEY` | Kunci API YouTube |
+| `VYORA_CANVAS_RESOLVER_URL` | Alamat layanan Canvas |
+| `VYORA_CANVAS_CLIENT_KEY` | Kunci klien Canvas |
 
-<!-- VYORA-CONTRIBUTORS:START -->
-<p align="center">
-  <a href="https://github.com/ZenoScripter" title="ZenoScripter"><img src="docs/assets/contributors/zenoscripter.svg?v=2" width="48" height="48" alt="ZenoScripter"></a>
-  <a href="https://github.com/apps/github-actions" title="github-actions[bot]"><img src="docs/assets/contributors/github-actions--bot.svg?v=2" width="48" height="48" alt="github-actions[bot]"></a>
-</p>
-<!-- VYORA-CONTRIBUTORS:END -->
+## Dukung pengembangan
 
-## Support development
+Vyora dikembangkan oleh satu orang, gratis, tanpa iklan dan pelacakan.
+Kalau aplikasi ini membuat musikmu lebih baik, donasi kecil lewat **QRIS** sangat membantu agar proyek ini terus berjalan.
 
-Every feature ships free for Android, Windows and Linux, with no ads or paywalls. If you use this player every day and want to support ongoing development, you can sponsor the project or leave a one-time donation below.
+<div align="center">
+<img src="docs/assets/vyora/qris.png" alt="QRIS untuk mendukung Vyora" width="320">
+<br>
+<sub>Scan dengan aplikasi bank atau e-wallet apa pun yang mendukung QRIS.</sub>
+</div>
 
-<p align="center">
-  <a href="https://github.com/sponsors/ZenoScripter"><picture><source media="(prefers-color-scheme: light) and (max-width: 600px), (max-width: 1100px) and (hover: none) and (pointer: coarse) and (prefers-color-scheme: light)" srcset="docs/assets/vyora-support-sponsors-mobile-light.svg?v=m3-support-1"><source media="(max-width: 600px), (max-width: 1100px) and (hover: none) and (pointer: coarse)" srcset="docs/assets/vyora-support-sponsors-mobile.svg?v=m3-support-1"><source media="(prefers-color-scheme: light)" srcset="docs/assets/vyora-support-sponsors-light.svg?v=m3-support-1"><img src="docs/assets/vyora-support-sponsors.svg?v=m3-support-1" alt="Sponsor ZenoScripter on GitHub Sponsors"></picture></a><a href="https://ko-fi.com/zenoscripter"><picture><source media="(prefers-color-scheme: light) and (max-width: 600px), (max-width: 1100px) and (hover: none) and (pointer: coarse) and (prefers-color-scheme: light)" srcset="docs/assets/vyora-support-kofi-mobile-light.svg?v=m3-support-1"><source media="(max-width: 600px), (max-width: 1100px) and (hover: none) and (pointer: coarse)" srcset="docs/assets/vyora-support-kofi-mobile.svg?v=m3-support-1"><source media="(prefers-color-scheme: light)" srcset="docs/assets/vyora-support-kofi-light.svg?v=m3-support-1"><img src="docs/assets/vyora-support-kofi.svg?v=m3-support-1" alt="Support Vyora on Ko-fi"></picture></a><a href="https://buymeacoffee.com/zenoscripter"><picture><source media="(prefers-color-scheme: light) and (max-width: 600px), (max-width: 1100px) and (hover: none) and (pointer: coarse) and (prefers-color-scheme: light)" srcset="docs/assets/vyora-support-bmac-mobile-light.svg?v=m3-support-1"><source media="(max-width: 600px), (max-width: 1100px) and (hover: none) and (pointer: coarse)" srcset="docs/assets/vyora-support-bmac-mobile.svg?v=m3-support-1"><source media="(prefers-color-scheme: light)" srcset="docs/assets/vyora-support-bmac-light.svg?v=m3-support-1"><img src="docs/assets/vyora-support-bmac.svg?v=m3-support-1" alt="Support Vyora on Buy Me a Coffee"></picture></a>
-</p>
+Dukungan lain yang tidak kalah berarti: beri bintang di repositori ini, laporkan bug, atau bagikan Vyora ke temanmu.
 
-## Author & credits
+## Author & kredit
 
 <div align="center">
 
-<p>
-  <a href="https://zenoscripter.pages.dev/"><picture>
-    <source media="(max-width: 600px) and (prefers-color-scheme: light), (max-width: 1100px) and (hover: none) and (pointer: coarse) and (prefers-color-scheme: light)" srcset="docs/assets/vyora-studio-author-mobile-light.webp?v=2">
-    <source media="(max-width: 600px) and (prefers-color-scheme: dark), (max-width: 1100px) and (hover: none) and (pointer: coarse) and (prefers-color-scheme: dark)" srcset="docs/assets/vyora-studio-author-mobile.webp?v=2">
-    <source media="(prefers-color-scheme: light)" srcset="docs/assets/vyora-studio-author-light.webp?v=2">
-    <source media="(prefers-color-scheme: dark)" srcset="docs/assets/vyora-studio-author.webp?v=2">
-    <img src="docs/assets/vyora-studio-author.webp?v=2" width="660" alt="ZenoScripter, creator and maintainer of Vyora">
-  </picture></a>
-</p>
+<a href="https://github.com/ZenoScripter"><img src="https://github.com/ZenoScripter.png" width="96" style="border-radius:50%" alt="ZenoScripter"></a>
 
-<p align="center">
-  <a href="https://github.com/ZenoScripter"><picture><source media="(prefers-color-scheme: light) and (max-width: 600px), (max-width: 1100px) and (hover: none) and (pointer: coarse) and (prefers-color-scheme: light)" srcset="docs/assets/vyora-author-github-mobile-light.svg?v=m3-sky-1"><source media="(max-width: 600px), (max-width: 1100px) and (hover: none) and (pointer: coarse)" srcset="docs/assets/vyora-author-github-mobile.svg?v=m3-sky-1"><source media="(prefers-color-scheme: light)" srcset="docs/assets/vyora-author-github-light.svg?v=m3-sky-1"><img src="docs/assets/vyora-author-github.svg?v=m3-sky-1" alt="ZenoScripter on GitHub"></picture></a><a href="https://zenoscripter.pages.dev/"><picture><source media="(prefers-color-scheme: light) and (max-width: 600px), (max-width: 1100px) and (hover: none) and (pointer: coarse) and (prefers-color-scheme: light)" srcset="docs/assets/vyora-author-website-mobile-light.svg?v=m3-sky-1"><source media="(max-width: 600px), (max-width: 1100px) and (hover: none) and (pointer: coarse)" srcset="docs/assets/vyora-author-website-mobile.svg?v=m3-sky-1"><source media="(prefers-color-scheme: light)" srcset="docs/assets/vyora-author-website-light.svg?v=m3-sky-1"><img src="docs/assets/vyora-author-website.svg?v=m3-sky-1" alt="ZenoScripter Website"></picture></a>
-</p>
+**ZenoScripter**
+<br>
+Pembuat dan maintainer Vyora
+<br>
+[GitHub](https://github.com/ZenoScripter)
 
 </div>
 
-### Open-source projects
+### Proyek dasar
+
+Vyora adalah turunan dari **Levyra** karya [LUC4N3X](https://github.com/LUC4N3X), dirilis di bawah GNU GPL v3. Terima kasih kepada pembuat aslinya atas fondasi proyek ini. Hak cipta dan atribusi aslinya dipertahankan sesuai lisensi.
+
+### Proyek open source yang dipakai
 
 - [PipePipeExtractor](https://github.com/InfinityLoop1308/PipePipeExtractor) and [NewPipeExtractor](https://github.com/TeamNewPipe/NewPipeExtractor) form the base of VyoraExtractor.
 - [zemer-cipher](https://github.com/ZemerTeam/zemer-cipher) handles YouTube cipher deobfuscation and PoToken generation, with [faraday](https://github.com/MetrolistGroup/faraday) as a fallback config source.
 - [Metrolist](https://github.com/MetrolistGroup/Metrolist) was a reference for renderer recovery and TTML lyrics parsing.
-- [BitChord](https://github.com/kushagrasinghx/BitChord) inspired AutoMix. I wrote Vyora's mix engine myself, using [Beat This!](https://github.com/CPJKU/beat_this) to find beats and downbeats and [ONNX Runtime](https://github.com/microsoft/onnxruntime) to run that model on the device.
+- [BitChord](https://github.com/kushagrasinghx/BitChord) inspired AutoMix. Vyora's mix engine myself, using [Beat This!](https://github.com/CPJKU/beat_this) to find beats and downbeats and [ONNX Runtime](https://github.com/microsoft/onnxruntime) to run that model on the device.
 - [LRCLIB](https://lrclib.net/) provides line-synced lyrics, and [BetterLyrics](https://github.com/boidushya/better-lyrics) provides word-by-word TTML lyrics.
 - [SponsorBlock](https://github.com/ajayyy/SponsorBlock) and [DeArrow](https://dearrow.ajay.app/) power segment skipping and community video titles.
 - [AutoEq](https://github.com/jaakkopasanen/AutoEq) publishes the headphone measurements behind the AutoEQ preset catalog.
 - [ByeDPI](https://github.com/hufrea/byedpi) and its Android wrapper [ByeDPIAndroid](https://github.com/dovecoteescapee/ByeDPIAndroid) run the optional local YouTube compatibility mode.
 
-<details>
-<summary>Press & project badges</summary>
+## Lisensi
 
-<p align="center">
-  <a href="https://www.codefactor.io/repository/github/zenoscripter/vyora"><img src="https://www.codefactor.io/repository/github/zenoscripter/vyora/badge" alt="CodeFactor"></a>
-  &nbsp;
-  <a href="https://www.bestpractices.dev/projects/14606"><img src="https://www.bestpractices.dev/projects/14606/badge" alt="OpenSSF Best Practices"></a>
-  &nbsp;
-  <a href="https://api.reuse.software/info/github.com/ZenoScripter/Vyora"><img src="https://api.reuse.software/badge/github.com/ZenoScripter/Vyora" alt="REUSE compliant"></a>
-  &nbsp;
-  <a href="https://www.saashub.com/vyora?utm_source=badge&utm_campaign=badge&utm_content=vyora&badge_variant=color&badge_kind=approved"><img src="https://cdn-b.saashub.com/img/badges/approved-color.png?v=1" alt="Vyora approved on SaaSHub" height="20"></a>
-</p>
-
-<p align="center">
-  <a href="https://mailchi.mp/kotlinweekly/kotlin-weekly-530">Kotlin Weekly</a> &nbsp;•&nbsp;
-  <a href="https://techno360.in/vyora-review/">Techno360</a> &nbsp;•&nbsp;
-  <a href="https://australiabyaussie.com/vyora-open-source-music-player-gains-kotlin-spotlight/">Australia By Aussie</a> &nbsp;•&nbsp;
-  <a href="https://www.oschina.net/news/502584">OSCHINA 开源中国</a> &nbsp;•&nbsp;
-  <a href="https://blog.csdn.net/techforward/article/details/165886477">CSDN</a> &nbsp;•&nbsp;
-  <a href="https://www.securitylab.ru/blog/personal/SimlpeHacker/362601.php">SecurityLab.ru</a>
-  <br>
-  <a href="https://www.geekparadize.fr/articles/vyora-lecteur-musical-open-source-android-windows">GeekParadize</a> &nbsp;•&nbsp;
-  <a href="https://www.opensalerno.it/vyora-musica-libera-da-account-pubblicita-e-tracciamento-un-nuovo-player-open-source-android-e">OpenSalerno</a> &nbsp;•&nbsp;
-  <a href="https://techolay.net/vyora-android-ve-windows-icin-acik-kaynak-muzik-oynaticisi/">Techolay</a> &nbsp;•&nbsp;
-  <a href="https://hysenlabs.com/en/projects/zenoscripter-vyora">Hysen Labs</a> &nbsp;•&nbsp;
-  <a href="https://www.pitchhut.com/project/vyora-music-player">PitchHut</a> &nbsp;•&nbsp;
-  <a href="https://techie.lk/vyora-youtube-music-minus-the-price-tag/">Techie.lk</a>
-</p>
-
-</details>
-
----
-
-## Legal
-
-Vyora is independent software that runs on your device. The project does not run a music-hosting service and has no affiliation with or endorsement from third-party providers. Those providers can change, limit or block access at any time. Third-party artwork, visuals and editorial content come from external sources, and all rights remain with their respective rights holders. Public availability does not grant permission to copy, reuse or redistribute content.
-
-Streaming, downloading, conversion, export and caching do not grant rights to someone else's content. You need permission or another lawful basis, such as an applicable copyright exception. Personal or non-commercial use alone does not make a stream or download lawful. Follow applicable law and each service's terms, and support artists through licensed services, purchases or other official channels.
-
-The project does not host FLAC files, run the independent third-party websites that supply them, or control their availability and access rules. Finding a stream or account credentials online does not establish permission to use them. FLAC integrations and experimental network tools do not authorize access to someone else's account, paid features, restricted content, or unlawful circumvention of technological protection measures. Experimental network tools may also fail to restore access. Service terms, account restrictions and network rules still apply. See [Third-party services and rights](docs/legal/LEGAL.md#3-third-party-services-and-rights) and [Technical compatibility](docs/legal/LEGAL.md#6-technical-compatibility-routing-and-regional-restrictions).
-
-The app requires no account and has no ads or telemetry. Online features contact third-party services under their own privacy policies, and optional Last.fm or ListenBrainz scrobbling sends listening activity to those services. The code ships under the [GNU GPL v3.0](LICENSE), "as is" and without warranty, to the extent permitted by law. The GPL covers the licensed code, not third-party content, trademarks or services, and these notices do not restrict your GPL rights. The full [Legal Notice](docs/legal/LEGAL.md), including [Warranty and liability](docs/legal/LEGAL.md#9-warranty-and-liability), applies alongside this README and does not remove legal obligations or liability for maintainers, distributors or users. Open-source status or research purposes alone do not make an integration or its use lawful.
-
-If you hold rights to material distributed in this repository and have a concern, reach out through the [repository's official GitHub channels](docs/legal/LEGAL.md#11-rights-holder-concerns). For media hosted by another service, contact that provider or the relevant rights holder. Do not post credentials or other secrets publicly, and report vulnerabilities through the [private security reporting process](.github/SECURITY.md).
-
----
-
-<p align="center">
-  <sub>© 2026 <a href="https://zenoscripter.pages.dev/">ZenoScripter</a> &nbsp;·&nbsp; <a href="LICENSE">GNU GPL v3.0</a> &nbsp;·&nbsp; <a href="https://vyora.dpdns.org/docs/">Documentation</a> &nbsp;·&nbsp; <a href="https://github.com/ZenoScripter/Vyora/releases/latest">Releases</a></sub>
-</p>
+Vyora dirilis di bawah [GNU General Public License v3.0](LICENSE).
+Vyora adalah perangkat lunak independen dan tidak menyimpan musik. Kamu bertanggung jawab atas apa yang kamu putar, unduh, atau bagikan, serta atas hak untuk melakukannya. Pemberitahuan pihak ketiga ada di [THIRD_PARTY_NOTICES](docs/THIRD_PARTY_NOTICES.md).
