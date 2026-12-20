@@ -5,6 +5,8 @@ import android.content.Intent
 import android.net.Uri
 import android.widget.Toast
 import androidx.compose.foundation.Image
+import androidx.compose.foundation.border
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.ui.layout.ContentScale
@@ -236,6 +238,23 @@ internal fun SupportDonationSheet(
                 textAlign = TextAlign.Center
             )
             Spacer(Modifier.height(22.dp))
+            val qrisAppear = remember { androidx.compose.animation.core.Animatable(0f) }
+            LaunchedEffect(Unit) {
+                qrisAppear.animateTo(
+                    1f,
+                    androidx.compose.animation.core.spring(dampingRatio = 0.55f, stiffness = 180f)
+                )
+            }
+            val qrisPulse = androidx.compose.animation.core.rememberInfiniteTransition(label = "qris-pulse")
+            val glow = qrisPulse.animateFloat(
+                initialValue = 0.10f,
+                targetValue = 0.40f,
+                animationSpec = androidx.compose.animation.core.infiniteRepeatable(
+                    androidx.compose.animation.core.tween(1600),
+                    androidx.compose.animation.core.RepeatMode.Reverse
+                ),
+                label = "qris-glow"
+            )
             Image(
                 painter = painterResource(R.drawable.qris_donation),
                 contentDescription = "QRIS",
@@ -243,6 +262,13 @@ internal fun SupportDonationSheet(
                 modifier = Modifier
                     .fillMaxWidth()
                     .widthIn(max = 340.dp)
+                    .graphicsLayer {
+                        val s = 0.82f + 0.18f * qrisAppear.value
+                        scaleX = s
+                        scaleY = s
+                        alpha = qrisAppear.value.coerceIn(0f, 1f)
+                    }
+                    .border(3.dp, MaterialTheme.colorScheme.primary.copy(alpha = glow.value), RoundedCornerShape(16.dp))
                     .clip(RoundedCornerShape(16.dp))
             )
             if (laterLabel != null) {
