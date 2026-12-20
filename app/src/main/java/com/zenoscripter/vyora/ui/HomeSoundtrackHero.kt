@@ -135,7 +135,10 @@ internal fun rememberHomeHeroPortrait(
     searchSongs: suspend (String, Int) -> List<Track>
 ): HomeSpotlightHero? {
     val context = LocalContext.current
-    val natureUrl = remember(context) { "android.resource://${context.packageName}/drawable/home_hero_nature" }
+    val natureUrl = remember(context) {
+        val name = context.resources.getResourceEntryName(com.zenoscripter.vyora.R.drawable.home_hero_nature)
+        "android.resource://${context.packageName}/drawable/$name"
+    }
     return remember(hero, natureUrl) { hero?.copy(artistArtworkUrl = natureUrl) }
 }
 
