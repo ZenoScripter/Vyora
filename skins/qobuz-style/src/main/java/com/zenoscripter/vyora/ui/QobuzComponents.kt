@@ -174,7 +174,7 @@ private fun QobuzSeeAll(label: String, onClick: () -> Unit) {
 @Composable
 internal fun QobuzArtworkBox(url: String, modifier: Modifier, shape: androidx.compose.ui.graphics.Shape = QobuzDesign.cardShape, content: @Composable BoxScope.() -> Unit = {}) {
     Box(modifier.clip(shape).background(QobuzDesign.placeholder)) {
-        if (url.isNotBlank()) coil3.compose.AsyncImage(url, null, contentScale = ContentScale.Crop, modifier = Modifier.fillMaxSize())
+        if (url.isNotBlank()) coil3.compose.AsyncImage(rememberHeroModel(url), null, contentScale = ContentScale.Crop, modifier = Modifier.fillMaxSize())
         else Icon(Icons.Rounded.MusicNote, null, tint = QobuzDesign.placeholderIcon, modifier = Modifier.align(Alignment.Center).size(40.dp))
         content()
     }

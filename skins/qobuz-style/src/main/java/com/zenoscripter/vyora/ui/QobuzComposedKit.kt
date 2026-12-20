@@ -1,5 +1,6 @@
 package com.zenoscripter.vyora.ui
 
+import androidx.compose.ui.layout.ContentScale
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -267,7 +268,11 @@ internal class QobuzComposedKit(
                 QobuzAvatarStack(hero, data.personalTracks, data.artists)
             }
             Box(Modifier.size(QobuzDesign.welcomeArtwork).clip(RoundedCornerShape(6.dp)).background(QobuzDesign.placeholder)) {
-                CoverImage(hero.track, Modifier.fillMaxSize(), highRes = true)
+                if (hero.artistArtworkUrl.isNotBlank()) {
+                    StableRemoteArtwork(hero.artistArtworkUrl, hero.track.artist, Modifier.fillMaxSize(), ContentScale.Crop, highRes = true)
+                } else {
+                    CoverImage(hero.track, Modifier.fillMaxSize(), highRes = true)
+                }
                 QobuzPlayCircle(copy.play, 48.dp, hero.onOpen, Modifier.align(Alignment.BottomEnd).padding(8.dp))
             }
         }
