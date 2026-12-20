@@ -1,4 +1,9 @@
 [versions]
+firebaseBom = "34.0.0"
+googleServices = "4.4.2"
+credentials = "1.5.0"
+googleid = "1.1.1"
+coroutinesPlayServices = "1.10.2"
 zxingEmbedded = "4.3.0"
 agp = "9.5.3"
 kotlin = "2.5.0"
@@ -40,6 +45,13 @@ uiautomator = "2.4.1"
 materialKolor = "6.1.0"
 
 [libraries]
+firebase-bom = { group = "com.google.firebase", name = "firebase-bom", version.ref = "firebaseBom" }
+firebase-auth = { group = "com.google.firebase", name = "firebase-auth" }
+firebase-firestore = { group = "com.google.firebase", name = "firebase-firestore" }
+androidx-credentials = { group = "androidx.credentials", name = "credentials", version.ref = "credentials" }
+androidx-credentials-play = { group = "androidx.credentials", name = "credentials-play-services-auth", version.ref = "credentials" }
+googleid = { group = "com.google.android.libraries.identity.googleid", name = "googleid", version.ref = "googleid" }
+kotlinx-coroutines-play-services = { group = "org.jetbrains.kotlinx", name = "kotlinx-coroutines-play-services", version.ref = "coroutinesPlayServices" }
 zxing-embedded = { module = "com.journeyapps:zxing-android-embedded", version.ref = "zxingEmbedded" }
 androidx-core-ktx = { group = "androidx.core", name = "core-ktx", version.ref = "coreKtx" }
 androidx-activity-compose = { group = "androidx.activity", name = "activity-compose", version.ref = "activityCompose" }
@@ -105,6 +117,7 @@ androidx-test-uiautomator = { group = "androidx.test.uiautomator", name = "uiaut
 material-kolor-utilities = { group = "com.materialkolor", name = "material-color-utilities", version.ref = "materialKolor" }
 
 [plugins]
+google-services = { id = "com.google.gms.google-services", version.ref = "googleServices" }
 android-application = { id = "com.android.application", version.ref = "agp" }
 android-library = { id = "com.android.library", version.ref = "agp" }
 android-test = { id = "com.android.test", version.ref = "agp" }

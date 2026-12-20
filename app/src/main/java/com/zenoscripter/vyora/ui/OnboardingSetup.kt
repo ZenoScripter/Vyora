@@ -199,6 +199,7 @@ private fun onboardingAccent(step: OnboardingStep): Color = when (step) {
     OnboardingStep.Profile -> SetupCoral
     OnboardingStep.Taste -> SetupSun
     OnboardingStep.YoutubeMusic -> SetupSky
+    OnboardingStep.Account -> SetupLilac
 }
 
 @OptIn(ExperimentalMaterial3ExpressiveApi::class)
@@ -209,6 +210,7 @@ private fun onboardingHeroPolygon(step: OnboardingStep): RoundedPolygon = when (
     OnboardingStep.Profile -> MaterialShapes.Circle
     OnboardingStep.Taste -> MaterialShapes.Circle
     OnboardingStep.YoutubeMusic -> MaterialShapes.Circle
+    OnboardingStep.Account -> MaterialShapes.Circle
 }
 
 @Composable
@@ -242,9 +244,10 @@ internal fun OnboardingOverlay(
     val finish: () -> Unit = { onDone(name, selected, languageCode) }
     val advance: () -> Unit = {
         when {
+            step == OnboardingStep.Account -> finish()
+            step == OnboardingStep.YoutubeMusic && youtubeMusicAccount == null -> onConnectYoutubeMusic(languageCode)
             step != OnboardingStep.YoutubeMusic -> step = step.next()
-            youtubeMusicAccount != null -> finish()
-            else -> onConnectYoutubeMusic(languageCode)
+            else -> step = OnboardingStep.Account
         }
     }
     BackHandler(enabled = step != OnboardingStep.Intro) { step = step.previous() }
@@ -258,7 +261,12 @@ internal fun OnboardingOverlay(
         ) {
             val layout = rememberSetupSideLayout(maxWidth, step, animated)
             val footerModel = setupFooterModel(step, strings, youtubeMusicCopy, youtubeMusic, selected.size)
-            val skip: () -> Unit = { if (step == OnboardingStep.Taste) step = step.next() else finish() }
+            val skip: () -> Unit = {
+                when (step) {
+                    OnboardingStep.Taste, OnboardingStep.YoutubeMusic -> step = step.next()
+                    else -> finish()
+                }
+            }
             val footer: @Composable (Boolean) -> Unit = { side ->
                 SetupFooter(
                     model = footerModel,
@@ -314,7 +322,8 @@ internal fun OnboardingOverlay(
                         onSubmit = advance,
                         onToggleTaste = { tasteId ->
                             selectedArtists = (if (tasteId in selected) selected - tasteId else selected + tasteId).toList()
-                        }
+                        },
+                        onFinish = finish
                     )
                 }
                 if (!layout.sideActions) footer(false)
@@ -447,7 +456,8 @@ private fun SetupStepContent(
     onAppearance: (Boolean) -> Unit,
     onName: (String) -> Unit,
     onSubmit: () -> Unit,
-    onToggleTaste: (String) -> Unit
+    onToggleTaste: (String) -> Unit,
+    onFinish: () -> Unit
 ) {
     when (step) {
         OnboardingStep.Intro -> SetupIntroStage(strings = strings)
@@ -482,6 +492,7 @@ private fun SetupStepContent(
             onRequestArtwork = onRequestArtistArtwork,
             onToggle = onToggleTaste
         )
+        OnboardingStep.Account -> SetupAccountStage(onDone = onFinish)
         OnboardingStep.YoutubeMusic -> SetupYoutubeMusicStage(
             copy = youtubeMusicCopy,
             account = youtubeMusicAccount,
@@ -518,7 +529,8 @@ private fun setupSkipLabel(
     connected: Boolean
 ): String? = when {
     step == OnboardingStep.Taste && selectedTasteCount < 3 -> strings.skipAndContinue
-    step == OnboardingStep.YoutubeMusic && !connected -> copy.skip
+    step == OnboardingStep.YoutubeMusic && !connected -> "Lewati"
+    step == OnboardingStep.Account -> "Lanjut tanpa akun"
     else -> null
 }
 
@@ -790,6 +802,7 @@ private fun SetupLogoBloom(accent: Color, animated: Boolean) {
 private fun SetupHeroGlyph(step: OnboardingStep, initial: String, selectedTasteCount: Int, youtubeMusicConnected: Boolean) {
     when (step) {
         OnboardingStep.Intro -> Unit
+        OnboardingStep.Account -> Unit
         OnboardingStep.Language -> Icon(
             Icons.Rounded.Translate,
             contentDescription = null,

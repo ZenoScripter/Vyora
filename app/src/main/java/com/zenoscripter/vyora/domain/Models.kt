@@ -279,6 +279,7 @@ enum class VyoraTab {
     Explore,
     Library,
     Radio,
+    You,
     Player
 }
 

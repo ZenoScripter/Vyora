@@ -2,6 +2,13 @@
 
 package com.zenoscripter.vyora.ui.jam
 
+import com.zenoscripter.vyora.social.AccountService
+import com.zenoscripter.vyora.social.JamChatPanel
+import com.zenoscripter.vyora.social.JamSocial
+import kotlinx.coroutines.flow.flowOf
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.remember
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import com.zenoscripter.vyora.ui.components.VyoraUtilitySeed
 import com.zenoscripter.vyora.ui.components.VyoraPastelAmber
@@ -119,11 +126,9 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.toShape
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -209,6 +214,15 @@ private fun JamOverlayContent(
     onClose: () -> Unit,
     qrScanner: JamQrScanAction
 ) {
+    // Foto peserta dari Firestore (kode sesi), dan simpan profil sendiri setelah gabung.
+    val jamMembers = remember(jam.code) {
+        if (jam.code.isBlank()) flowOf(emptyMap()) else JamSocial.members(jam.code)
+    }.collectAsState(initial = emptyMap()).value
+    LaunchedEffect(jam.code, jam.selfParticipantId) {
+        if (jam.code.isNotBlank() && jam.selfParticipantId.isNotBlank()) {
+            runCatching { JamSocial.publishMyProfile(jam.code, jam.selfParticipantId) }
+        }
+    }
     val look = LocalJamLook.current
     val strings = LocalVyoraStrings.current
     var joinCode by rememberSaveable { mutableStateOf("") }
@@ -408,6 +422,12 @@ private fun JamOverlayContent(
                     }
                 }
 
+                if (jam.code.isNotBlank()) item(contentType = "jam-chat") {
+                    JamCard {
+                        JamChatPanel(sessionCode = jam.code, meUid = AccountService.currentUid, members = jamMembers)
+                    }
+                }
+
                 item(contentType = "jam-participants-header") {
                     JamSectionLabel("${strings.jamParticipants} · ${participants.size}")
                 }
@@ -429,7 +449,8 @@ private fun JamOverlayContent(
                             contributions = contributions[participant.id] ?: 0,
                             canModerate = jam.isHost && !participant.isHost,
                             onKick = { onRemoveParticipant(participant.id, false) },
-                            onBan = { onRemoveParticipant(participant.id, true) }
+                            onBan = { onRemoveParticipant(participant.id, true) },
+                            photo = jamMembers[participant.id]?.photo.orEmpty()
                         )
                     }
                 }
@@ -820,7 +841,8 @@ private fun JamParticipantRow(
     contributions: Int,
     canModerate: Boolean,
     onKick: () -> Unit,
-    onBan: () -> Unit
+    onBan: () -> Unit,
+    photo: String = ""
 ) {
     val look = LocalJamLook.current
     val role = when {
@@ -846,7 +868,7 @@ private fun JamParticipantRow(
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(12.dp)
         ) {
-            JamAvatar(
+            JamAvatar(photo = photo, 
                 name = participant.name.ifBlank { role },
                 accent = when {
                     look.skinned && participant.isHost -> look.mark
@@ -900,8 +922,12 @@ private fun JamParticipantRow(
 }
 
 @Composable
-private fun JamAvatar(name: String, accent: Color) {
+private fun JamAvatar(name: String, accent: Color, photo: String = "") {
     val look = LocalJamLook.current
+    if (photo.isNotEmpty()) {
+        com.zenoscripter.vyora.social.ProfileAvatar(name = name, photo = photo, size = 44.dp)
+        return
+    }
     val initial = remember(name) {
         name.trim().firstOrNull()?.uppercase() ?: "?"
     }

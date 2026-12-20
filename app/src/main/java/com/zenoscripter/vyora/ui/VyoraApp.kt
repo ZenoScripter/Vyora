@@ -418,6 +418,8 @@ import android.content.pm.PackageManager
 import androidx.core.content.ContextCompat
 import androidx.compose.material.icons.rounded.GraphicEq
 import androidx.compose.material.icons.rounded.Radio
+import com.zenoscripter.vyora.social.SocialHost
+import androidx.compose.material.icons.outlined.Person
 import androidx.compose.material.icons.rounded.Podcasts
 import androidx.compose.material.icons.rounded.Headphones
 import androidx.compose.material.icons.rounded.Equalizer
@@ -1312,6 +1314,7 @@ internal fun rememberVyoraTabEntries(): List<VyoraTabEntry> {
             VyoraTabEntry(VyoraTab.Search, if (nocturne) Icons.Outlined.Search else Icons.Rounded.Search, Icons.Outlined.Search, strings.search),
             VyoraTabEntry(VyoraTab.Explore, if (nocturne) Icons.Outlined.Explore else Icons.Rounded.Explore, Icons.Outlined.Explore, strings.explore),
             VyoraTabEntry(VyoraTab.Library, if (nocturne) Icons.Outlined.LibraryMusic else Icons.Rounded.LibraryMusic, Icons.Outlined.LibraryMusic, strings.library),
+            VyoraTabEntry(VyoraTab.You, if (nocturne) Icons.Outlined.Person else Icons.Rounded.Person, Icons.Outlined.Person, "Kamu"),
             radioTabEntry(strings.code, nocturne)
         )
     }
@@ -2854,6 +2857,10 @@ fun VyoraApp(
                             }
                         }
                         VyoraTab.Radio -> if (VyoraIsAppleMusic) AppleMusicRadioScreen(viewModel, state, exploreDestinationBottomInset(state)) else RadioTabScreen(viewModel, state, backEnabled = !rootOverlayOpen && state.selectedTab == VyoraTab.Radio)
+                        VyoraTab.You -> SocialHost(
+                            activity = LocalContext.current as Activity,
+                            onClose = { viewModel.selectTab(VyoraTab.Home) }
+                        )
                         VyoraTab.Player -> Unit
                     }
                 }
