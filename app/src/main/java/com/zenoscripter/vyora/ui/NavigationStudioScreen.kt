@@ -180,7 +180,10 @@ internal fun NavigationStudioOverlay(
 
     var dragging by remember { mutableStateOf<VyoraTab?>(null) }
     var dragOffset by remember { mutableFloatStateOf(0f) }
-    var workingOrder by remember(style, tuning.order) { mutableStateOf(tuning.order) }
+    // Tab baru (misalnya Kamu) harus muncul juga untuk urutan yang sudah tersimpan.
+    var workingOrder by remember(style, tuning.order) {
+        mutableStateOf(tuning.order + com.zenoscripter.vyora.domain.NavDestinations.defaultOrder.filterNot { it in tuning.order })
+    }
     val rowHeights = remember { mutableStateMapOf<VyoraTab, Int>() }
     val labels = rememberVyoraTabEntries().associate { it.tab to it.label }
     val radioBar = VyoraRadioReplacesSearch

@@ -112,7 +112,7 @@ enum class NavIndicatorTone(val storageId: String) {
 }
 
 object NavDestinations {
-    val defaultOrder: List<VyoraTab> = listOf(VyoraTab.Home, VyoraTab.Search, VyoraTab.Explore, VyoraTab.Library)
+    val defaultOrder: List<VyoraTab> = listOf(VyoraTab.Home, VyoraTab.Search, VyoraTab.Explore, VyoraTab.Library, VyoraTab.You)
     val essential: Set<VyoraTab> = setOf(VyoraTab.Home, VyoraTab.Search)
 
     fun storageId(tab: VyoraTab): String = tab.name.lowercase()

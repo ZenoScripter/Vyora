@@ -2,6 +2,9 @@ package com.zenoscripter.vyora.ui
 
 import android.app.Activity
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -42,7 +45,12 @@ internal fun SetupAccountStage(onDone: () -> Unit) {
         busy = false
     }
 
-    Column(Modifier.padding(horizontal = 24.dp)) {
+    Column(
+        Modifier
+            .fillMaxWidth()
+            .verticalScroll(rememberScrollState())
+            .padding(horizontal = 24.dp, vertical = 8.dp)
+    ) {
         Text(if (register) "Buat akun" else "Masuk", style = androidx.compose.material3.MaterialTheme.typography.headlineSmall)
         Text("Simpan profil, teman, dan obrolanmu. Bisa juga dilewati.", modifier = Modifier.padding(top = 6.dp))
         Spacer(Modifier.height(16.dp))
