@@ -105,7 +105,7 @@ internal fun SetupAccountStage(onDone: () -> Unit) {
             contentAlignment = Alignment.Center,
         ) {
             Image(
-                painter = painterResource(R.mipmap.ic_launcher),
+                painter = com.zenoscripter.vyora.ui.components.rememberVyoraLogoPainter(darkSurface = true),
                 contentDescription = "Vyora",
                 modifier = Modifier.size(72.dp).clip(CircleShape),
             )
