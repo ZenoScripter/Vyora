@@ -14,7 +14,6 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -70,6 +69,7 @@ fun AuthScreen(activity: Activity, onSignedIn: () -> Unit) {
     var password by remember { mutableStateOf("") }
     var busy by remember { mutableStateOf(false) }
     var error by remember { mutableStateOf<String?>(null) }
+    var info by remember { mutableStateOf<String?>(null) }
 
     fun launchAction(block: suspend () -> Unit) = scope.launch {
         busy = true; error = null
@@ -95,7 +95,13 @@ fun AuthScreen(activity: Activity, onSignedIn: () -> Unit) {
             Text("Lanjut dengan Google")
         }
         TextButton(onClick = { register = !register }) { Text(if (register) "Sudah punya akun? Masuk" else "Belum punya akun? Daftar") }
-        if (!register) TextButton(onClick = { scope.launch { runCatching { AccountService.resetPassword(email) } } }) { Text("Lupa password?") }
+        if (!register) TextButton(onClick = {
+            scope.launch {
+                info = runCatching { AccountService.resetPassword(email) }
+                    .fold({ "Link reset password dikirim ke $email" }, { it.message ?: "Gagal mengirim reset" })
+            }
+        }) { Text("Lupa password?") }
+        info?.let { Text(it, color = MaterialTheme.colorScheme.primary, modifier = Modifier.padding(top = 6.dp)) }
     }
 }
 

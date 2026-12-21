@@ -3,7 +3,7 @@ package com.zenoscripter.vyora.social
 import android.app.Activity
 import androidx.credentials.CredentialManager
 import androidx.credentials.GetCredentialRequest
-import com.google.android.libraries.identity.googleid.GetGoogleIdOption
+import com.google.android.libraries.identity.googleid.GetSignInWithGoogleOption
 import com.google.android.libraries.identity.googleid.GoogleIdTokenCredential
 import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.auth.GoogleAuthProvider
@@ -41,10 +41,8 @@ object AccountService {
 
     /** Opens the phone's Google account picker and signs in with the chosen account. */
     suspend fun signInWithGoogle(activity: Activity) {
-        val option = GetGoogleIdOption.Builder()
-            .setFilterByAuthorizedAccounts(false)
-            .setServerClientId(VYORA_GOOGLE_WEB_CLIENT_ID)
-            .build()
+        // "Sign in with Google" flow: not affected by One Tap being disabled on the phone.
+        val option = GetSignInWithGoogleOption.Builder(VYORA_GOOGLE_WEB_CLIENT_ID).build()
         val request = GetCredentialRequest.Builder().addCredentialOption(option).build()
         val result = CredentialManager.create(activity).getCredential(activity, request)
         val idToken = GoogleIdTokenCredential.createFrom(result.credential.data).idToken

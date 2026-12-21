@@ -2859,7 +2859,8 @@ fun VyoraApp(
                         VyoraTab.Radio -> if (VyoraIsAppleMusic) AppleMusicRadioScreen(viewModel, state, exploreDestinationBottomInset(state)) else RadioTabScreen(viewModel, state, backEnabled = !rootOverlayOpen && state.selectedTab == VyoraTab.Radio)
                         VyoraTab.You -> SocialHost(
                             activity = LocalContext.current as Activity,
-                            onClose = { viewModel.selectTab(VyoraTab.Home) }
+                            onClose = { viewModel.selectTab(VyoraTab.Home) },
+                            onOpenJam = viewModel::openJam
                         )
                         VyoraTab.Player -> Unit
                     }
