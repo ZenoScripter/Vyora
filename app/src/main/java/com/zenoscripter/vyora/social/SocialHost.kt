@@ -11,6 +11,8 @@ import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.background
 import androidx.compose.ui.graphics.Color
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -166,8 +168,8 @@ private fun ChatThreadsList(me: String, onOpen: (FriendEntry) -> Unit) {
         }
         return
     }
-    androidx.compose.foundation.lazy.LazyColumn(Modifier.fillMaxSize().padding(horizontal = 16.dp)) {
-        androidx.compose.foundation.lazy.items(threads, key = { it.uid }) { t ->
+    LazyColumn(Modifier.fillMaxSize().padding(horizontal = 16.dp)) {
+        items(threads, key = { it.uid }) { t ->
             Row(
                 Modifier.fillMaxWidth().padding(vertical = 10.dp)
                     .clip(RoundedCornerShape(18.dp))
