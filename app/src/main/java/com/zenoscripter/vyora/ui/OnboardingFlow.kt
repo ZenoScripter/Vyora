@@ -6,17 +6,17 @@ internal enum class OnboardingStep {
     Appearance,
     Profile,
     Taste,
-    YoutubeMusic,
-    Account;
+    Account,
+    YoutubeMusic;
 
     fun next(): OnboardingStep = when (this) {
         Intro -> Language
         Language -> Appearance
         Appearance -> Profile
         Profile -> Taste
-        Taste -> YoutubeMusic
-        YoutubeMusic -> Account
-        Account -> Account
+        Taste -> Account
+        Account -> YoutubeMusic
+        YoutubeMusic -> YoutubeMusic
     }
 
     fun previous(): OnboardingStep = when (this) {
@@ -25,8 +25,8 @@ internal enum class OnboardingStep {
         Appearance -> Language
         Profile -> Appearance
         Taste -> Profile
-        YoutubeMusic -> Taste
-        Account -> YoutubeMusic
+        Account -> Taste
+        YoutubeMusic -> Account
     }
 }
 

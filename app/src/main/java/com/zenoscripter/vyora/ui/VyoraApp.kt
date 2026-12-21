@@ -2860,7 +2860,21 @@ fun VyoraApp(
                         VyoraTab.You -> SocialHost(
                             activity = LocalContext.current as Activity,
                             onClose = { viewModel.selectTab(VyoraTab.Home) },
-                            onOpenJam = viewModel::openJam
+                            onOpenJam = viewModel::openJam,
+                            nowPlaying = state.currentTrack?.let {
+                                com.zenoscripter.vyora.social.LocalNowPlaying(
+                                    title = it.title,
+                                    artist = it.artist,
+                                    playing = state.isPlaying,
+                                    positionMs = state.positionMs,
+                                    durationMs = state.durationMs,
+                                )
+                            },
+                            onTogglePlay = { viewModel.togglePlay() },
+                            onSeekMs = { ms ->
+                                val d = state.durationMs
+                                if (d > 0L) viewModel.seekTo((ms.toFloat() / d).coerceIn(0f, 1f))
+                            }
                         )
                         VyoraTab.Player -> Unit
                     }

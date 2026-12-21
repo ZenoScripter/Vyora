@@ -244,10 +244,9 @@ internal fun OnboardingOverlay(
     val finish: () -> Unit = { onDone(name, selected, languageCode) }
     val advance: () -> Unit = {
         when {
-            step == OnboardingStep.Account -> finish()
             step == OnboardingStep.YoutubeMusic && youtubeMusicAccount == null -> onConnectYoutubeMusic(languageCode)
-            step != OnboardingStep.YoutubeMusic -> step = step.next()
-            else -> step = OnboardingStep.Account
+            step == OnboardingStep.YoutubeMusic -> finish()
+            else -> step = step.next()
         }
     }
     BackHandler(enabled = step != OnboardingStep.Intro) { step = step.previous() }
@@ -263,7 +262,7 @@ internal fun OnboardingOverlay(
             val footerModel = setupFooterModel(step, strings, youtubeMusicCopy, youtubeMusic, selected.size)
             val skip: () -> Unit = {
                 when (step) {
-                    OnboardingStep.Taste, OnboardingStep.YoutubeMusic -> step = step.next()
+                    OnboardingStep.Taste, OnboardingStep.Account -> step = step.next()
                     else -> finish()
                 }
             }
@@ -323,7 +322,7 @@ internal fun OnboardingOverlay(
                         onToggleTaste = { tasteId ->
                             selectedArtists = (if (tasteId in selected) selected - tasteId else selected + tasteId).toList()
                         },
-                        onFinish = finish
+                        onFinish = advance
                     )
                 }
                 if (!layout.sideActions) footer(false)

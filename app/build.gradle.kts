@@ -345,6 +345,10 @@ ksp {
     arg("room.schemaLocation", "$projectDir/schemas")
 }
 
+configurations.configureEach {
+    exclude(group = "com.google.protobuf", module = "protobuf-javalite")
+}
+
 dependencies {
     // Accounts, friends and chat (Firebase). Config: app/google-services.json.
     implementation(platform(libs.firebase.bom))

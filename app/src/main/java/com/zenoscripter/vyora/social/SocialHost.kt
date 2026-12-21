@@ -47,13 +47,21 @@ import androidx.compose.ui.unit.sp
  * setup profil (kalau belum punya), atau tab Teman / Obrolan / Profil.
  */
 @Composable
-fun SocialHost(activity: Activity, onClose: () -> Unit, onOpenJam: () -> Unit = {}) {
+fun SocialHost(
+    activity: Activity,
+    onClose: () -> Unit,
+    onOpenJam: () -> Unit = {},
+    nowPlaying: LocalNowPlaying? = null,
+    onTogglePlay: () -> Unit = {},
+    onSeekMs: (Long) -> Unit = {},
+) {
     val uid by AccountService.uid.collectAsState()
     var profile by remember { mutableStateOf<Profile?>(null) }
     var needsProfile by remember { mutableStateOf(false) }
     var checked by remember { mutableStateOf(false) }
     var chatWith by remember { mutableStateOf<FriendEntry?>(null) }
     var section by remember { mutableStateOf(0) } // 0 teman, 1 obrolan, 2 profil
+    var dengarOpen by remember { mutableStateOf(false) }
 
     LaunchedEffect(uid) {
         profile = null; needsProfile = false; checked = false; chatWith = null
@@ -105,8 +113,9 @@ fun SocialHost(activity: Activity, onClose: () -> Unit, onOpenJam: () -> Unit = 
                 }
                 TextButton(onClick = { AccountService.signOut() }) { Text("Keluar", color = MaterialTheme.colorScheme.error) }
             }
+            // Unison: dengar bareng lewat Wi-Fi yang sama (engine Jam lama).
             Row(
-                Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 10.dp)
+                Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 6.dp)
                     .clip(RoundedCornerShape(20.dp))
                     .background(MaterialTheme.colorScheme.surfaceContainer)
                     .clickable { onOpenJam() }
@@ -114,8 +123,23 @@ fun SocialHost(activity: Activity, onClose: () -> Unit, onOpenJam: () -> Unit = 
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 Column(Modifier.weight(1f)) {
-                    Text("Dengar bareng", fontWeight = FontWeight.SemiBold, fontSize = 16.sp)
-                    Text("Buat atau gabung ruang, dengarkan lagu bersama teman", color = MaterialTheme.colorScheme.onSurfaceVariant, fontSize = 13.sp)
+                    Text("Unison", fontWeight = FontWeight.SemiBold, fontSize = 16.sp)
+                    Text("Dengar bareng lewat Wi-Fi yang sama", color = MaterialTheme.colorScheme.onSurfaceVariant, fontSize = 13.sp)
+                }
+                Text("Buka", color = MaterialTheme.colorScheme.primary, fontWeight = FontWeight.Bold)
+            }
+            // Dengar bersama: lewat internet, Firebase.
+            Row(
+                Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 6.dp)
+                    .clip(RoundedCornerShape(20.dp))
+                    .background(MaterialTheme.colorScheme.surfaceContainer)
+                    .clickable { dengarOpen = true }
+                    .padding(16.dp),
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Column(Modifier.weight(1f)) {
+                    Text("Dengar bersama", fontWeight = FontWeight.SemiBold, fontSize = 16.sp)
+                    Text("Buat atau gabung ruang lewat internet, bareng teman", color = MaterialTheme.colorScheme.onSurfaceVariant, fontSize = 13.sp)
                 }
                 Text("Buka", color = MaterialTheme.colorScheme.primary, fontWeight = FontWeight.Bold)
             }
@@ -126,6 +150,15 @@ fun SocialHost(activity: Activity, onClose: () -> Unit, onOpenJam: () -> Unit = 
                 CircularProgressIndicator()
             }
             u == null -> AuthScreen(activity = activity, onSignedIn = {})
+            dengarOpen && me != null -> DengarBersamaScreen(
+                me = u,
+                myName = me.displayName.ifBlank { me.username },
+                myPhoto = me.photo,
+                nowPlaying = nowPlaying,
+                onBack = { dengarOpen = false },
+                onTogglePlay = onTogglePlay,
+                onSeekMs = onSeekMs,
+            )
             needsProfile -> ProfileEditScreen(uid = u, onDone = {
                 needsProfile = false
                 section = 0
